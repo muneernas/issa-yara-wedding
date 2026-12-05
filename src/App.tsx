@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { LangProvider, useLang } from "./context/LangContext";
 import { EnvelopeOpeningSequence } from "./components/envelope";
 import { Hero } from "./components/Hero";
+import { Timeline } from "./components/Timeline";
+import { Gallery } from "./components/Gallery";
 import { Nav } from "./components/Nav";
 import { MusicButton } from "./components/MusicButton";
+import { wedding } from "./config";
 import "./App.css";
 
 type Phase = "sealed" | "opening" | "ready";
@@ -44,41 +48,39 @@ function Invitation() {
         />
       )}
 
-      <Nav visible={chromeVisible} scrolled={scrolled} tone="photo" />
-      <MusicButton visible={chromeVisible} tone="photo" />
+      <Nav visible={chromeVisible} scrolled={scrolled} />
+      <MusicButton visible={chromeVisible} />
 
       <main>
         <Hero phase={heroPhase} />
+        <Timeline />
+        <Gallery />
 
-        <section className="panel" id="story">
-          <div className="panel__inner">
-            <p className="panel__eyebrow">{t.navStory}</p>
-            <h2 className="panel__title">
+        <section className="closing" id="rsvp">
+          <motion.div
+            className="closing__inner"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="eyebrow">{t.date}</p>
+            <h2 className="section-title closing__title">{t.closingTitle}</h2>
+            <p className="closing__text">{t.closingText}</p>
+            <p className="closing__names">
               {t.groomFirst} <span>{t.and}</span> {t.brideFirst}
-            </h2>
-            <p className="panel__text">{t.storyBlurb}</p>
-          </div>
-        </section>
-
-        <section className="panel panel--gallery" id="gallery">
-          <div className="panel__inner">
-            <p className="panel__eyebrow">{t.navGallery}</p>
-            <div className="gallery-hint" aria-hidden="true">
-              <div className="gallery-hint__frame" />
-              <div className="gallery-hint__frame gallery-hint__frame--offset" />
-            </div>
-          </div>
-        </section>
-
-        <section className="panel panel--rsvp" id="rsvp">
-          <div className="panel__inner">
-            <p className="panel__eyebrow">{t.navRsvp}</p>
-            <h2 className="panel__title panel__title--serif">{t.rsvp}</h2>
-            <a className="panel__rsvp-link" href="#rsvp">
-              <span>{t.rsvp}</span>
-              <i />
-            </a>
-          </div>
+            </p>
+            {wedding.rsvpUrl && (
+              <a
+                className="closing__rsvp"
+                href={wedding.rsvpUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t.rsvp}
+              </a>
+            )}
+          </motion.div>
         </section>
       </main>
     </div>

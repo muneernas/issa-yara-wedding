@@ -1,0 +1,209 @@
+.timeline {
+  position: relative;
+  padding: clamp(4.5rem, 10vw, 7.5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 231, 176, 0.35), transparent 70%),
+    #fffdf8;
+}
+
+.timeline__head {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.timeline__date {
+  margin-top: 0.9rem;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-mute);
+}
+
+.timeline__list {
+  list-style: none;
+  position: relative;
+  width: min(100%, 900px);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.2rem);
+}
+
+/* vertical line through the nodes */
+.timeline__list::before {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  bottom: 1.6rem;
+  inset-inline-start: 1.6rem;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(176, 142, 78, 0.7) 12%, rgba(176, 142, 78, 0.7) 88%, transparent);
+}
+
+/* mobile: node | (time over card) */
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  grid-template-areas:
+    "node time"
+    "node card";
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+  align-items: start;
+}
+
+.timeline__node {
+  grid-area: node;
+  display: flex;
+  justify-content: center;
+}
+
+.timeline__dot {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fffdf8;
+  border: 1px solid rgba(176, 142, 78, 0.75);
+  color: #8c6f3c;
+  box-shadow: 0 0 0 6px #fffdf8, 0 8px 20px -8px rgba(120, 90, 40, 0.4);
+}
+
+.timeline__dot svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.timeline__time {
+  grid-area: time;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-top: 0.2rem;
+  color: var(--espresso);
+}
+
+.timeline__clock {
+  font-family: var(--font-display-en);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.timeline__period {
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8c6f3c;
+}
+
+.timeline__card {
+  grid-area: card;
+  padding: 1.5rem 1.4rem 1.4rem;
+  background: #fff;
+  border: 1px solid rgba(176, 142, 78, 0.28);
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -26px rgba(120, 90, 40, 0.4);
+}
+
+.timeline__label {
+  font-family: var(--font-display-en);
+  font-size: 1.45rem;
+  color: var(--espresso);
+  letter-spacing: 0.04em;
+}
+
+.timeline__note {
+  margin-top: 0.2rem;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-mute);
+}
+
+.timeline__place {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(176, 142, 78, 0.25);
+  font-family: var(--font-serif-en);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.timeline__map {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  font-family: var(--font-serif-en);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8c6f3c;
+}
+
+.timeline__map i {
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s var(--ease-luxe);
+}
+
+.timeline__map:hover i {
+  width: 52px;
+}
+
+body[data-lang="ar"] .timeline__label,
+body[data-lang="ar"] .timeline__clock {
+  font-family: var(--font-display-ar);
+  letter-spacing: 0;
+}
+
+body[data-lang="ar"] .timeline__label {
+  font-weight: 600;
+}
+
+body[data-lang="ar"] .timeline__note,
+body[data-lang="ar"] .timeline__place,
+body[data-lang="ar"] .timeline__date {
+  font-family: var(--font-body-ar);
+  font-style: normal;
+}
+
+body[data-lang="ar"] .timeline__period,
+body[data-lang="ar"] .timeline__map {
+  font-family: var(--font-body-ar);
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-size: 1rem;
+}
+
+/* desktop: time | node | card, line in the middle */
+@media (min-width: 800px) {
+  .timeline__list::before {
+    inset-inline-start: calc(50% - 0.5px);
+  }
+
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr) 3.2rem minmax(0, 1fr);
+    grid-template-areas: "time node card";
+    column-gap: 2.2rem;
+    align-items: center;
+  }
+
+  .timeline__time {
+    justify-content: flex-end;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    padding-top: 0;
+  }
+
+  .timeline__clock {
+    font-size: 3.4rem;
+  }
+}

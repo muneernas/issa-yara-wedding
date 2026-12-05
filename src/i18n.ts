@@ -1,4 +1,4 @@
-import { wedding, type Lang } from "./config";
+﻿import { wedding, type Lang } from "./config";
 
 export type Copy = {
   openHint: string;
@@ -20,7 +20,6 @@ export type Copy = {
   receptionPlace: string;
   receptionTime: string;
   rsvp: string;
-  navStory: string;
   navDetails: string;
   navGallery: string;
   navRsvp: string;
@@ -31,7 +30,15 @@ export type Copy = {
   countdownSoon: string;
   music: string;
   scroll: string;
-  storyBlurb: string;
+  timelineEyebrow: string;
+  timelineTitle: string;
+  churchNote: string;
+  receptionNote: string;
+  viewMap: string;
+  galleryEyebrow: string;
+  galleryTitle: string;
+  closingTitle: string;
+  closingText: string;
   marriedLine: string;
   cityLine: string;
 };
@@ -42,7 +49,7 @@ export const copy: Record<Lang, Copy> = {
     together: "بالتشارك مع أهلهم",
     groomParents: wedding.groomParents.ar,
     brideParents: wedding.brideParents.ar,
-    havePleasure: "يتشرّفون بدعوتكم لحضور حفل زفاف",
+    havePleasure: "يتشرّفون بدعوتكم لحضور حفل زفاف نجليهما",
     inviteYou: "لحضور حفل زفافهما",
     and: "و",
     groomName: wedding.groom.ar,
@@ -57,7 +64,6 @@ export const copy: Record<Lang, Copy> = {
     receptionPlace: wedding.reception.ar,
     receptionTime: wedding.reception.timeAr,
     rsvp: "تأكيد الحضور",
-    navStory: "قصتنا",
     navDetails: "التفاصيل",
     navGallery: "الصور",
     navRsvp: "الحضور",
@@ -68,8 +74,15 @@ export const copy: Record<Lang, Copy> = {
     countdownSoon: "قريباً",
     music: "الموسيقى",
     scroll: "اكتشف المزيد",
-    storyBlurb:
-      "من عمّان، وبمحبة عائلاتهما، يدعوانكم لمشاركة فرحة يومهما.",
+    timelineEyebrow: "يوم الفرح",
+    timelineTitle: "برنامج اليوم",
+    churchNote: "مراسم الإكليل",
+    receptionNote: "حفل الاستقبال والاحتفال",
+    viewMap: "عرض الموقع",
+    galleryEyebrow: "صور",
+    galleryTitle: "لحظات من الطريق",
+    closingTitle: "بانتظاركم",
+    closingText: "سيسعدنا حضوركم ومشاركتنا فرحة هذا اليوم.",
     marriedLine: "حفل زفافهما",
     cityLine: "عمّان، الأردن",
   },
@@ -78,7 +91,7 @@ export const copy: Record<Lang, Copy> = {
     together: "Together with their families",
     groomParents: wedding.groomParents.en,
     brideParents: wedding.brideParents.en,
-    havePleasure: "Request the honour of your presence",
+    havePleasure: "Request the honour of your presence at the wedding of their children",
     inviteYou: "at the celebration of their marriage",
     and: "&",
     groomName: wedding.groom.en,
@@ -93,7 +106,6 @@ export const copy: Record<Lang, Copy> = {
     receptionPlace: wedding.reception.en,
     receptionTime: wedding.reception.timeEn,
     rsvp: "RSVP",
-    navStory: "Our Story",
     navDetails: "Details",
     navGallery: "Gallery",
     navRsvp: "RSVP",
@@ -104,9 +116,18 @@ export const copy: Record<Lang, Copy> = {
     countdownSoon: "Coming soon",
     music: "Music",
     scroll: "Discover more",
-    storyBlurb:
-      "From Amman, and with the love of their families, they invite you to share in the joy of their day.",
+    timelineEyebrow: "The Big Day",
+    timelineTitle: "Order of the Day",
+    churchNote: "Wedding ceremony",
+    receptionNote: "Reception & celebration",
+    viewMap: "View location",
+    galleryEyebrow: "Gallery",
+    galleryTitle: "Moments Along the Way",
+    closingTitle: "See You There",
+    closingText: "We would be delighted to celebrate this day with you.",
     marriedLine: "Are getting married",
     cityLine: "Amman, Jordan",
   },
 };
+
+

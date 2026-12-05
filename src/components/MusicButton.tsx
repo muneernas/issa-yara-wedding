@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "../context/LangContext";
+import { asset } from "../lib/asset";
 import "./MusicButton.css";
 
 type Props = {
   visible: boolean;
-  tone?: "cream" | "photo";
 };
 
-export function MusicButton({ visible, tone = "photo" }: Props) {
+export function MusicButton({ visible }: Props) {
   const { t } = useLang();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [available, setAvailable] = useState(true);
 
   useEffect(() => {
-    const audio = new Audio("/music.mp3");
+    const audio = new Audio(asset("music.mp3"));
     audio.loop = true;
     audio.volume = 0.28;
     audioRef.current = audio;
@@ -48,10 +48,12 @@ export function MusicButton({ visible, tone = "photo" }: Props) {
     }
   };
 
+  if (!available) return null;
+
   return (
     <motion.button
       type="button"
-      className={`music-btn ${visible ? "is-live" : ""} ${playing ? "is-playing" : ""} ${tone === "cream" ? "is-cream" : ""}`}
+      className={`music-btn ${visible ? "is-live" : ""} ${playing ? "is-playing" : ""}`}
       onClick={toggle}
       aria-label={t.music}
       aria-pressed={playing}

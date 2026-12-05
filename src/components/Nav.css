@@ -7,7 +7,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1rem;
-  padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
   transition:
     background 0.5s var(--ease-soft),
     border-color 0.5s var(--ease-soft),
@@ -22,17 +22,9 @@
 }
 
 .site-nav.is-scrolled {
-  background: rgba(246, 240, 230, 0.88);
+  background: rgba(255, 253, 248, 0.86);
   backdrop-filter: blur(14px);
-  border-bottom-color: rgba(42, 34, 28, 0.08);
-}
-
-.site-nav.is-cream {
-  background: transparent;
-  border-bottom-color: transparent;
-  backdrop-filter: none;
-  z-index: 55;
-  direction: ltr;
+  border-bottom-color: rgba(176, 142, 78, 0.22);
 }
 
 .site-nav__brand {
@@ -41,14 +33,9 @@
   font-size: 1.05rem;
   letter-spacing: 0.12em;
   text-decoration: none;
-  color: var(--ivory);
+  color: var(--espresso);
   direction: ltr;
   unicode-bidi: isolate;
-}
-
-.site-nav.is-scrolled .site-nav__brand,
-.site-nav.is-cream .site-nav__brand {
-  color: var(--espresso);
 }
 
 .site-nav__links {
@@ -60,25 +47,16 @@
 .site-nav__links a {
   text-decoration: none;
   font-family: var(--font-serif-en);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-weight: 400;
-  color: rgba(246, 240, 230, 0.78);
-  transition: color 0.3s ease, opacity 0.3s ease;
-}
-
-.site-nav.is-scrolled .site-nav__links a,
-.site-nav.is-cream .site-nav__links a {
+  font-weight: 500;
   color: var(--ink-soft);
+  transition: color 0.3s ease;
 }
 
 .site-nav__links a:hover {
-  color: var(--champagne-soft);
-}
-
-.site-nav.is-scrolled .site-nav__links a:hover {
-  color: var(--espresso);
+  color: #8c6f3c;
 }
 
 .site-nav__tools {
@@ -87,12 +65,12 @@
 
 body[data-lang="ar"] .site-nav__links a {
   font-family: var(--font-body-ar);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: none;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 700px) {
   .site-nav__links {
     display: flex;
   }
