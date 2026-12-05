@@ -71,11 +71,11 @@
 
 .hero__parents p {
   font-family: var(--font-serif-en);
-  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: rgba(246, 240, 230, 0.88);
-  line-height: 1.45;
+  font-size: clamp(1.02rem, 2.5vw, 1.22rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(246, 240, 230, 0.9);
+  line-height: 1.5;
 }
 
 .hero__pleasure {
@@ -97,31 +97,31 @@
 
 .hero__name {
   font-family: var(--font-display-en);
-  font-size: clamp(3.4rem, 14vw, 6.2rem);
+  font-size: clamp(3.2rem, 12vw, 5.6rem);
   font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 0.92;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: none;
   color: var(--cream);
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.28);
 }
 
 .hero__names.is-ar .hero__name {
   font-family: var(--font-display-ar);
-  font-size: clamp(3rem, 12vw, 5.4rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(2.8rem, 11vw, 5rem);
+  letter-spacing: 0;
   text-transform: none;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hero__amp {
-  font-family: var(--font-display-en);
+  font-family: var(--font-serif-en);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  font-size: clamp(1.25rem, 3.2vw, 1.7rem);
   color: var(--champagne-soft);
-  letter-spacing: 0.08em;
-  margin: 0.15rem 0 0.25rem;
+  letter-spacing: 0.06em;
+  margin: 0.2rem 0 0.3rem;
 }
 
 .hero__names.is-ar .hero__amp {

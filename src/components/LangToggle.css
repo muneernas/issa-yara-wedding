@@ -23,9 +23,9 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-serif-en);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 500;
   color: inherit;

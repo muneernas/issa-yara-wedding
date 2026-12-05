@@ -20,12 +20,12 @@
   --shadow: rgba(28, 23, 19, 0.22);
   --vignette: rgba(28, 23, 19, 0.45);
 
-  --font-display-en: "Bodoni Moda", "Cormorant Garamond", serif;
-  --font-serif-en: "Cormorant Garamond", serif;
-  --font-script: "Great Vibes", "Bodoni Moda", cursive;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-display-ar: "Amiri", serif;
-  --font-body-ar: "IBM Plex Sans Arabic", "Manrope", sans-serif;
+  --font-display-en: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Cormorant Garamond", Georgia, serif;
+  --font-display-ar: "Noto Naskh Arabic", "Amiri", serif;
+  --font-body-ar: "Noto Naskh Arabic", "Amiri", serif;
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);

@@ -13,12 +13,12 @@ export const wedding = {
     firstEn: "Yara",
   },
   groomParents: {
-    ar: "السيد فيليب سميرات والسيدة نلي حدادين",
-    en: "Mr. Philip Smeirat & Mrs. Nelli Haddadin",
+    ar: "فيليب ونلي سميرات",
+    en: "Philip and Nelli Smeirat",
   },
   brideParents: {
-    ar: "السيد رامي النصراوي والسيدة ماجدة النصراوي",
-    en: "Mr. Rami Nasrawi & Mrs. Majida Nasrawi",
+    ar: "رامي وماجدة النصراوي",
+    en: "Rami and Majida Nasrawi",
   },
   church: {
     ar: "كنيسة قلب يسوع الأقدس — تلاع العلي",

@@ -12,7 +12,7 @@
   align-items: center;
   overflow: hidden;
   background: var(--paper);
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif-en, "Cormorant Garamond", Georgia, serif);
 }
 
 .envelope-sequence__lang {
@@ -214,17 +214,21 @@ body[data-lang="ar"] .photo-hero__kicker {
 }
 
 .photo-hero__names {
-  font-size: calc(72 * var(--u));
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.05;
+  font-family: var(--font-display-en, "Playfair Display", Georgia, serif);
+  font-size: calc(64 * var(--u));
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
   margin: calc(18 * var(--u)) 0 calc(14 * var(--u)) !important;
 }
 
 body[data-lang="ar"] .photo-hero__names {
   font-style: normal;
-  font-family: var(--font-display-ar, "Cormorant Garamond", Georgia, serif);
-  font-size: calc(68 * var(--u));
+  font-family: var(--font-display-ar, "Noto Naskh Arabic", serif);
+  font-size: calc(60 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .photo-hero__line {

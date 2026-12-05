@@ -59,8 +59,8 @@
 
 .site-nav__links a {
   text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-family: var(--font-serif-en);
+  font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 400;
