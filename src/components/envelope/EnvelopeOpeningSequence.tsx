@@ -68,8 +68,8 @@ export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
 
     schedule(() => setFlapBehind(true), 520);
     schedule(() => setRevealed(true), 2250);
-    /* After card expands, fade straight into the hero */
-    schedule(finishToSite, 3400);
+    /* Hold on the opened card longer, then fade into the hero */
+    schedule(finishToSite, 6200);
   }, [isOpen, schedule, finishToSite]);
 
   const stageClass = [
