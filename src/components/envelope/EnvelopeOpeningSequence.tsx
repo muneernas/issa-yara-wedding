@@ -7,6 +7,7 @@ import "./envelope.css";
 
 type Props = {
   onRevealStart?: () => void;
+  onOpenStart?: () => void;
   onComplete: () => void;
 };
 
@@ -25,7 +26,7 @@ function prefersReducedMotion() {
 const asset = (file: string) =>
   `${import.meta.env.BASE_URL}${file.replace(/^\//, "")}`;
 
-export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
+export function EnvelopeOpeningSequence({ onRevealStart, onOpenStart, onComplete }: Props) {
   const { t, lang } = useLang();
   const [mounted, setMounted] = useState(true);
   const [exiting, setExiting] = useState(false);
@@ -57,6 +58,7 @@ export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
   const startOpen = useCallback(() => {
     if (started.current || isOpen) return;
     started.current = true;
+    onOpenStart?.();
     setIsOpen(true);
 
     if (prefersReducedMotion()) {
@@ -70,7 +72,7 @@ export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
     schedule(() => setRevealed(true), 2250);
     /* Hold on the opened card longer, then fade into the hero */
     schedule(finishToSite, 6200);
-  }, [isOpen, schedule, finishToSite]);
+  }, [isOpen, schedule, finishToSite, onOpenStart]);
 
   const stageClass = [
     "photo-hero__stage",

@@ -8,6 +8,7 @@ import { Gallery } from "./components/Gallery";
 import { Nav } from "./components/Nav";
 import { MusicButton } from "./components/MusicButton";
 import { wedding } from "./config";
+import { playMusic } from "./lib/music";
 import "./App.css";
 
 type Phase = "sealed" | "opening" | "ready";
@@ -40,6 +41,7 @@ function Invitation() {
     <div className="app">
       {showEnvelope && (
         <EnvelopeOpeningSequence
+          onOpenStart={() => void playMusic()}
           onRevealStart={() => setPhase("opening")}
           onComplete={() => {
             setPhase("ready");

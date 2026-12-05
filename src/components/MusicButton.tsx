@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "../context/LangContext";
-import { asset } from "../lib/asset";
+import { toggleMusic, useMusic } from "../lib/music";
 import "./MusicButton.css";
 
 type Props = {
@@ -10,43 +9,7 @@ type Props = {
 
 export function MusicButton({ visible }: Props) {
   const { t } = useLang();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [available, setAvailable] = useState(true);
-
-  useEffect(() => {
-    const audio = new Audio(asset("music.mp3"));
-    audio.loop = true;
-    audio.volume = 0.28;
-    audioRef.current = audio;
-
-    const onError = () => setAvailable(false);
-    audio.addEventListener("error", onError);
-    return () => {
-      audio.pause();
-      audio.removeEventListener("error", onError);
-      audioRef.current = null;
-    };
-  }, []);
-
-  const toggle = async () => {
-    const audio = audioRef.current;
-    if (!audio || !available) {
-      setPlaying((p) => !p);
-      return;
-    }
-    try {
-      if (playing) {
-        audio.pause();
-        setPlaying(false);
-      } else {
-        await audio.play();
-        setPlaying(true);
-      }
-    } catch {
-      setPlaying(false);
-    }
-  };
+  const { playing, available } = useMusic();
 
   if (!available) return null;
 
@@ -54,7 +17,7 @@ export function MusicButton({ visible }: Props) {
     <motion.button
       type="button"
       className={`music-btn ${visible ? "is-live" : ""} ${playing ? "is-playing" : ""}`}
-      onClick={toggle}
+      onClick={() => void toggleMusic()}
       aria-label={t.music}
       aria-pressed={playing}
       initial={{ opacity: 0 }}
@@ -62,7 +25,7 @@ export function MusicButton({ visible }: Props) {
       transition={{ duration: 0.8, delay: 0.2 }}
     >
       <span className="music-btn__icon" aria-hidden="true">
-        ♫
+        {playing ? "♫" : "♪"}
       </span>
       {playing && <span className="music-btn__pulse" aria-hidden="true" />}
     </motion.button>
