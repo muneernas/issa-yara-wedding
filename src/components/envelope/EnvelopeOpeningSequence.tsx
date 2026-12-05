@@ -22,6 +22,9 @@ function prefersReducedMotion() {
  * Full-viewport stage · flap open · card rise · then handoff to the site.
  * Language toggle / i18n / RTL left intact.
  */
+const asset = (file: string) =>
+  `${import.meta.env.BASE_URL}${file.replace(/^\//, "")}`;
+
 export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
   const { t, lang } = useLang();
   const [mounted, setMounted] = useState(true);
@@ -98,7 +101,7 @@ export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
               <div className="photo-hero__scene">
                 <img
                   className="photo-hero__bg"
-                  src="/hero-bg.webp"
+                  src={asset("hero-bg.webp")}
                   width={1211}
                   height={1299}
                   alt=""
@@ -125,7 +128,7 @@ export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
 
                 <img
                   className="photo-hero__pocket"
-                  src="/envelope-pocket.webp"
+                  src={asset("envelope-pocket.webp")}
                   alt=""
                   width={811}
                   height={521}
@@ -150,7 +153,7 @@ export function EnvelopeOpeningSequence({ onRevealStart, onComplete }: Props) {
                 <div className="photo-hero__flap-wrap" aria-hidden="true">
                   <div className="photo-hero__flap">
                     <img
-                      src="/envelope-flap.webp"
+                      src={asset("envelope-flap.webp")}
                       alt=""
                       width={811}
                       height={361}

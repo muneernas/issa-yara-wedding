@@ -86,24 +86,14 @@
   top: calc(345 * var(--u));
   width: calc(811 * var(--u));
   height: calc(361 * var(--u));
-  /* Pure V — no flat top bar that reads as a weird hinge line */
-  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
-  background: linear-gradient(180deg, #3a2a1c 0%, #5c4030 40%, #7a5840 100%);
-  /* Fade out the hinge so the top edge never flashes as a hard stroke */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 4%,
-    rgba(0, 0, 0, 0.5) 12%,
-    #000 22%
+  clip-path: polygon(
+    0.37% 1.108%,
+    99.63% 1.108%,
+    99.507% 12.742%,
+    50.185% 88.366%,
+    0.493% 10.803%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 4%,
-    rgba(0, 0, 0, 0.5) 12%,
-    #000 22%
-  );
+  background: linear-gradient(180deg, #d9bb8e 0%, #ead4ae 45%, #f1dfc0 100%);
 }
 
 .photo-hero__card {
@@ -133,7 +123,7 @@
   top: calc(345 * var(--u));
   width: calc(811 * var(--u));
   height: calc(361 * var(--u));
-  perspective: calc(2200 * var(--u));
+  perspective: calc(1500 * var(--u));
   pointer-events: none;
 }
 
@@ -156,12 +146,8 @@
   display: block;
 }
 
-.photo-hero__flap img {
-  transform: translateZ(1px);
-}
-
 .photo-hero__flap-back {
-  transform: rotateX(180deg) translateZ(1px);
+  transform: rotateX(180deg);
   background: #d3ab6e;
   clip-path: polygon(
     0.37% 1.108%,
@@ -170,14 +156,6 @@
     50.185% 88.366%,
     0.493% 10.803%
   );
-  /* Soften the flat top so it doesn’t flash as a hard hinge stroke */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 3%,
-    #000 100%
-  );
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%);
 }
 
 .photo-hero__flap-back::after {
