@@ -314,9 +314,34 @@ body[data-lang="ar"] .photo-hero__place {
   z-index: 1;
 }
 
+/* Once the flap is behind, keep the card above the pocket so the
+   cutout edge never draws a hard line across the card face */
+.photo-hero__stage.flap-behind .photo-hero__card {
+  z-index: 5;
+}
+
 .photo-hero__stage.is-open .photo-hero__card {
   transform: translateY(calc(-290 * var(--u)));
-  box-shadow: 0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(90, 60, 30, 0.28);
+  /* Soft shadow only — a hard drop shadow reads as a seam on the pocket edge */
+  box-shadow: 0 calc(8 * var(--u)) calc(28 * var(--u)) rgba(90, 60, 30, 0.14);
+}
+
+.photo-hero__stage.flap-behind .photo-hero__pocket {
+  /* Feather the pocket’s top rim so any remaining edge softens away */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 2.5%,
+    #000 7%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 2.5%,
+    #000 7%,
+    #000 100%
+  );
 }
 
 .photo-hero__stage.is-open .photo-hero__card-face > * {
