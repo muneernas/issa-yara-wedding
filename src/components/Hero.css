@@ -250,3 +250,95 @@ body[data-lang="ar"] .hero__amp {
     max-width: 36rem;
   }
 }
+
+/* ---------- life ---------- */
+.hero__rays {
+  position: absolute;
+  top: -40vmax;
+  inset-inline-end: -40vmax;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 224, 140, 0.22) 0deg 7deg,
+    transparent 7deg 22deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: raysTurn 80s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes raysTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero__float {
+  position: relative;
+  animation: heroFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes heroFloat {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+
+.hero__arch img {
+  animation: kenBurns 16s ease-in-out infinite alternate;
+  transform-origin: 50% 60%;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.hero__arch-line {
+  animation: archGlow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes archGlow {
+  from {
+    border-color: rgba(176, 142, 78, 0.35);
+    box-shadow: 0 0 0 rgba(255, 210, 120, 0);
+  }
+  to {
+    border-color: rgba(214, 170, 90, 0.85);
+    box-shadow: 0 0 26px rgba(255, 210, 120, 0.45);
+  }
+}
+
+.hero__amp {
+  display: inline-block;
+  animation: ampBeat 3.2s ease-in-out infinite;
+}
+
+@keyframes ampBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__rays,
+  .hero__float,
+  .hero__arch img,
+  .hero__arch-line,
+  .hero__amp {
+    animation: none;
+  }
+}

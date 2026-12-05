@@ -41,12 +41,16 @@ body[data-lang="ar"] .section-title {
   position: relative;
   padding: clamp(5rem, 11vw, 8rem) 1.25rem clamp(4rem, 9vw, 6rem);
   text-align: center;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255, 226, 160, 0.45), transparent 70%),
-    #fbf4e6;
+    radial-gradient(ellipse 45% 40% at 0% 30%, rgba(255, 205, 220, 0.4), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255, 226, 160, 0.55), transparent 70%),
+    #fdf6e8;
 }
 
 .closing__inner {
+  position: relative;
+  z-index: 1;
   width: min(100%, 560px);
   margin-inline: auto;
 }
@@ -106,4 +110,19 @@ body[data-lang="ar"] .closing__rsvp {
   letter-spacing: 0.04em;
   text-transform: none;
   font-size: 1rem;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #f0b84a, #e0508f);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .scroll-progress {
+  transform-origin: 100% 50%;
 }

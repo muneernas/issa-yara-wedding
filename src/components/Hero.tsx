@@ -3,6 +3,8 @@ import { useLang } from "../context/LangContext";
 import { wedding } from "../config";
 import { asset } from "../lib/asset";
 import { Countdown } from "./Countdown";
+import { Botanical } from "./Botanical";
+import { Petals } from "./Petals";
 import "./Hero.css";
 
 type Props = {
@@ -29,6 +31,11 @@ export function Hero({ phase }: Props) {
   return (
     <section className="hero" id="top" aria-label="Invitation">
       <div className="hero__sun" aria-hidden="true" />
+      <div className="hero__rays" aria-hidden="true" />
+      <Botanical name="lemon-branch" className="hero-lemon" origin="0% 35%" sway={2.2} speed={22} />
+      <Botanical name="bougainvillea-branch" className="hero-bougain" origin="100% 8%" sway={2.6} delay={1.5} speed={18} />
+      <Botanical name="wildflowers" className="hero-flowers" origin="50% 100%" sway={1.6} delay={0.8} speed={0} />
+      <Petals count={7} />
       <div className="hero__grain paper-grain" aria-hidden="true" />
 
       <div className="hero__inner">
@@ -38,13 +45,15 @@ export function Hero({ phase }: Props) {
           animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 1.6, ease: easeLuxe }}
         >
-          <span className="hero__arch-line" aria-hidden="true" />
-          <div className="hero__arch">
-            <img
-              src={asset(wedding.photos.hero)}
-              alt={`${wedding.groom.firstEn} & ${wedding.bride.firstEn}`}
-              decoding="async"
-            />
+          <div className="hero__float">
+            <span className="hero__arch-line" aria-hidden="true" />
+            <div className="hero__arch">
+              <img
+                src={asset(wedding.photos.hero)}
+                alt={`${wedding.groom.firstEn} & ${wedding.bride.firstEn}`}
+                decoding="async"
+              />
+            </div>
           </div>
         </motion.figure>
 

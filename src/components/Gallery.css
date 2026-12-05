@@ -1,43 +1,85 @@
 .gallery {
-  padding: clamp(4.5rem, 10vw, 7rem) 1.25rem;
-  background: linear-gradient(180deg, #fffdf8, #fbf4e6);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.5rem, 10vw, 7rem) 1.25rem clamp(5rem, 10vw, 8rem);
+  background:
+    radial-gradient(ellipse 45% 30% at 100% 0%, rgba(255, 205, 220, 0.4), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 0% 60%, rgba(205, 228, 242, 0.6), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 100% 100%, rgba(255, 233, 150, 0.45), transparent 70%),
+    linear-gradient(180deg, #fffdf8, #fdf6e8);
 }
 
 .gallery__head {
+  position: relative;
+  z-index: 1;
   text-align: center;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .gallery__grid {
+  position: relative;
+  z-index: 1;
   width: min(100%, 1100px);
   margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.7rem, 2vw, 1.4rem);
+  gap: clamp(0.8rem, 2.4vw, 1.6rem);
   align-items: start;
 }
 
 .gallery__item {
+  position: relative;
   margin: 0;
   overflow: hidden;
   border-radius: 6px;
   aspect-ratio: 3 / 4;
   background: #efe6d4;
-  box-shadow: 0 22px 40px -28px rgba(120, 90, 40, 0.5);
+  border: 5px solid #fff;
+  box-shadow: 0 26px 46px -26px rgba(120, 90, 40, 0.55);
+  cursor: default;
 }
 
 .gallery__item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.4s var(--ease-luxe);
 }
 
-.gallery__item:hover img {
-  transform: scale(1.04);
+/* light sweep that glides across the photos */
+.gallery__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: shine 7s ease-in-out infinite;
 }
 
-/* a little stagger on the 2-column mobile layout */
+.gallery__item:nth-child(2) .gallery__shine {
+  animation-delay: 1.4s;
+}
+.gallery__item:nth-child(3) .gallery__shine {
+  animation-delay: 2.8s;
+}
+.gallery__item:nth-child(4) .gallery__shine {
+  animation-delay: 4.2s;
+}
+
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 .gallery__item:nth-child(even) {
   margin-top: 1.4rem;
 }
@@ -49,5 +91,11 @@
 
   .gallery__item:nth-child(even) {
     margin-top: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__shine {
+    display: none;
   }
 }

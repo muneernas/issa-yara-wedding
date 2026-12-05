@@ -1,0 +1,78 @@
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  width: var(--size);
+  animation: petalFall var(--dur) linear infinite;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+.petal i {
+  display: block;
+  animation: petalSway calc(var(--flutter) * 1.8) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.petal b {
+  display: block;
+  animation: petalFlutter var(--flutter) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+  transform-style: preserve-3d;
+  filter: hue-rotate(var(--hue)) drop-shadow(0 4px 5px rgba(120, 60, 60, 0.2));
+}
+
+.petal img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--drift), calc(100cqh + 80px), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes petalSway {
+  from {
+    transform: translateX(-26px);
+  }
+  to {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes petalFlutter {
+  from {
+    transform: rotate3d(1, 0.4, 0.2, 20deg) rotate(-25deg);
+  }
+  to {
+    transform: rotate3d(1, 0.6, 0.3, 75deg) rotate(35deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+}

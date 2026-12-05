@@ -1,12 +1,17 @@
 .timeline {
   position: relative;
   padding: clamp(4.5rem, 10vw, 7.5rem) 1.25rem;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 231, 176, 0.35), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 0% 20%, rgba(255, 205, 220, 0.38), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 100% 60%, rgba(255, 233, 150, 0.45), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 0% 85%, rgba(205, 228, 242, 0.5), transparent 70%),
     #fffdf8;
 }
 
 .timeline__head {
+  position: relative;
+  z-index: 1;
   text-align: center;
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
@@ -26,6 +31,7 @@
   margin-inline: auto;
   display: grid;
   gap: clamp(2rem, 5vw, 3.2rem);
+  z-index: 1;
 }
 
 /* vertical line through the nodes */
@@ -36,7 +42,7 @@
   bottom: 1.6rem;
   inset-inline-start: 1.6rem;
   width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(176, 142, 78, 0.7) 12%, rgba(176, 142, 78, 0.7) 88%, transparent);
+  background: linear-gradient(180deg, transparent, rgba(176, 142, 78, 0.28) 12%, rgba(176, 142, 78, 0.28) 88%, transparent);
 }
 
 /* mobile: node | (time over card) */
@@ -187,8 +193,9 @@ body[data-lang="ar"] .timeline__map {
 
 /* desktop: time | node | card, line in the middle */
 @media (min-width: 800px) {
-  .timeline__list::before {
-    inset-inline-start: calc(50% - 0.5px);
+  .timeline__list::before,
+  .timeline__progress {
+    inset-inline-start: calc(50% - 1px);
   }
 
   .timeline__item {
@@ -208,5 +215,81 @@ body[data-lang="ar"] .timeline__map {
 
   .timeline__clock {
     font-size: 3.4rem;
+  }
+}
+
+/* ---------- life ---------- */
+.timeline__progress {
+  position: absolute;
+  top: 1.6rem;
+  bottom: 1.6rem;
+  inset-inline-start: calc(1.6rem - 0.5px);
+  width: 2px;
+  transform-origin: top;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f0b84a, #e0508f);
+  box-shadow: 0 0 12px rgba(240, 150, 90, 0.55);
+}
+
+.timeline__dot {
+  position: relative;
+  background: linear-gradient(145deg, #fffdf8, #fff1d6);
+}
+
+.timeline__ping {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 80, 143, 0.55);
+  animation: nodePing 3.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.timeline__ping--2 {
+  animation-delay: 1.7s;
+}
+
+@keyframes nodePing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.timeline__card {
+  transition: box-shadow 0.5s var(--ease-luxe), border-color 0.5s ease;
+}
+
+.timeline__card:hover {
+  border-color: rgba(224, 120, 150, 0.5);
+  box-shadow: 0 28px 50px -24px rgba(200, 90, 120, 0.4);
+}
+
+.timeline__dot svg {
+  animation: nodeBeat 3.2s ease-in-out infinite;
+}
+
+@keyframes nodeBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__ping,
+  .timeline__dot svg {
+    animation: none;
+  }
+}
+@media (min-width: 800px) {
+  .timeline__progress {
+    inset-inline-start: calc(50% - 1px);
   }
 }

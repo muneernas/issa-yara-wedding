@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { LangProvider, useLang } from "./context/LangContext";
 import { EnvelopeOpeningSequence } from "./components/envelope";
 import { Hero } from "./components/Hero";
@@ -7,11 +7,25 @@ import { Timeline } from "./components/Timeline";
 import { Gallery } from "./components/Gallery";
 import { Nav } from "./components/Nav";
 import { MusicButton } from "./components/MusicButton";
+import { Botanical } from "./components/Botanical";
+import { Petals } from "./components/Petals";
 import { wedding } from "./config";
 import { playMusic } from "./lib/music";
 import "./App.css";
 
 type Phase = "sealed" | "opening" | "ready";
+
+function ScrollProgress({ visible }: { visible: boolean }) {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  return (
+    <motion.div
+      className="scroll-progress"
+      style={{ scaleX, opacity: visible ? 1 : 0 }}
+      aria-hidden="true"
+    />
+  );
+}
 
 function Invitation() {
   const { t } = useLang();
@@ -50,6 +64,7 @@ function Invitation() {
         />
       )}
 
+      <ScrollProgress visible={chromeVisible} />
       <Nav visible={chromeVisible} scrolled={scrolled} />
       <MusicButton visible={chromeVisible} />
 
@@ -59,6 +74,9 @@ function Invitation() {
         <Gallery />
 
         <section className="closing" id="rsvp">
+          <Botanical name="wildflowers" className="cl-flowers-l" origin="50% 100%" sway={1.6} delay={0.5} speed={0} />
+          <Botanical name="wildflowers" className="cl-flowers-r" flip origin="50% 100%" sway={1.6} delay={2} speed={0} />
+          <Petals count={6} />
           <motion.div
             className="closing__inner"
             initial={{ opacity: 0, y: 24 }}
