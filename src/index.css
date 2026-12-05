@@ -27,6 +27,13 @@
   --font-display-ar: "Noto Naskh Arabic", "Amiri", serif;
   --font-body-ar: "Noto Naskh Arabic", "Amiri", serif;
 
+  /* inside-the-site typography */
+  --in-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --in-serif: "Cormorant Garamond", Georgia, serif;
+  --in-label: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --in-display-ar: "Amiri", "Noto Naskh Arabic", serif;
+  --in-body-ar: "Amiri", "Noto Naskh Arabic", serif;
+
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 }

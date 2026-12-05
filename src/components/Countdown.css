@@ -36,25 +36,25 @@
 }
 
 .countdown__value {
-  font-family: var(--font-display-en);
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-family: var(--in-display);
+  font-size: clamp(1.8rem, 5.5vw, 2.5rem);
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--espresso);
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .countdown__label {
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  letter-spacing: 0.24em;
+  font-family: var(--in-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #8c6f3c;
+  color: #7d612f;
 }
 
 .countdown__soon {
-  font-family: var(--font-serif-en);
+  font-family: var(--in-serif);
   font-style: italic;
   font-size: 1.1rem;
   letter-spacing: 0.08em;
@@ -63,14 +63,14 @@
 
 body[data-lang="ar"] .countdown__label,
 body[data-lang="ar"] .countdown__soon {
-  font-family: var(--font-body-ar);
+  font-family: var(--in-body-ar);
   letter-spacing: 0.04em;
   text-transform: none;
   font-size: 0.9rem;
 }
 
 body[data-lang="ar"] .countdown__soon {
-  font-family: var(--font-display-ar);
+  font-family: var(--in-display-ar);
   font-size: 1.15rem;
   font-style: normal;
 }

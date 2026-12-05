@@ -6,32 +6,32 @@
 
 /* shared section typography */
 .eyebrow {
-  font-family: var(--font-serif-en);
-  font-size: 0.78rem;
-  letter-spacing: 0.32em;
+  font-family: var(--in-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  color: #8c6f3c;
+  color: #7d612f;
   margin-bottom: 0.9rem;
 }
 
 .section-title {
-  font-family: var(--font-display-en);
-  font-weight: 500;
-  font-size: clamp(2rem, 6.5vw, 3.2rem);
+  font-family: var(--in-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7.5vw, 3.8rem);
   letter-spacing: 0.03em;
   line-height: 1.15;
   color: var(--espresso);
 }
 
 body[data-lang="ar"] .eyebrow {
-  font-family: var(--font-body-ar);
+  font-family: var(--in-body-ar);
   letter-spacing: 0.05em;
   text-transform: none;
   font-size: 1rem;
 }
 
 body[data-lang="ar"] .section-title {
-  font-family: var(--font-display-ar);
+  font-family: var(--in-display-ar);
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -54,17 +54,17 @@ body[data-lang="ar"] .section-title {
 .closing__text {
   margin: 1.1rem auto 0;
   max-width: 30ch;
-  font-family: var(--font-serif-en);
+  font-family: var(--in-serif);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1.6;
   color: var(--ink-mute);
 }
 
 .closing__names {
   margin-top: 2rem;
-  font-family: var(--font-display-en);
-  font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+  font-family: var(--in-display);
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
   letter-spacing: 0.08em;
   color: var(--espresso);
 }
@@ -79,30 +79,30 @@ body[data-lang="ar"] .section-title {
   margin-top: 2rem;
   display: inline-flex;
   padding: 0.85rem 2.2rem;
-  border: 1px solid #8c6f3c;
+  border: 1px solid #7d612f;
   color: #6f5629;
   text-decoration: none;
-  font-family: var(--font-serif-en);
-  font-size: 0.8rem;
+  font-family: var(--in-label);
+  font-size: 0.7rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   transition: background 0.35s ease, color 0.35s ease;
 }
 
 .closing__rsvp:hover {
-  background: #8c6f3c;
+  background: #7d612f;
   color: #fffdf8;
 }
 
 body[data-lang="ar"] .closing__text,
 body[data-lang="ar"] .closing__names {
-  font-family: var(--font-display-ar);
+  font-family: var(--in-display-ar);
   font-style: normal;
   letter-spacing: 0.01em;
 }
 
 body[data-lang="ar"] .closing__rsvp {
-  font-family: var(--font-body-ar);
+  font-family: var(--in-body-ar);
   letter-spacing: 0.04em;
   text-transform: none;
   font-size: 1rem;

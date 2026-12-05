@@ -87,29 +87,30 @@
 }
 
 .hero__eyebrow {
-  font-family: var(--font-serif-en);
-  font-size: 0.78rem;
-  letter-spacing: 0.3em;
+  font-family: var(--in-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: #8c6f3c;
+  color: #7d612f;
   margin-bottom: 1rem;
 }
 
 .hero__parents {
   display: grid;
   gap: 0.2rem;
-  font-family: var(--font-display-en);
-  font-size: clamp(1.05rem, 3.4vw, 1.3rem);
-  letter-spacing: 0.04em;
+  font-family: var(--in-display);
+  font-size: clamp(1.2rem, 3.8vw, 1.5rem);
+  letter-spacing: 0.03em;
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
 .hero__pleasure {
   margin-top: 1rem;
   max-width: 28ch;
-  font-family: var(--font-serif-en);
+  font-family: var(--in-serif);
   font-style: italic;
-  font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+  font-size: clamp(1.15rem, 3.4vw, 1.4rem);
   line-height: 1.55;
   color: var(--ink-mute);
 }
@@ -127,16 +128,17 @@
 }
 
 .hero__name {
-  font-family: var(--font-display-en);
-  font-size: clamp(3rem, 12vw, 5.2rem);
+  font-family: var(--in-display);
+  font-size: clamp(3.4rem, 13.5vw, 6.2rem);
   letter-spacing: 0.01em;
+  font-weight: 400;
 }
 
 .hero__amp {
-  font-family: var(--font-display-en);
+  font-family: var(--in-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-size: clamp(2rem, 7vw, 3.2rem);
   color: #b08e4e;
 }
 
@@ -166,37 +168,38 @@
 
 .hero__date {
   margin-top: 1.4rem;
-  font-family: var(--font-display-en);
-  font-size: clamp(1.15rem, 4vw, 1.5rem);
-  letter-spacing: 0.1em;
+  font-family: var(--in-display);
+  font-size: clamp(1.3rem, 4.4vw, 1.7rem);
+  letter-spacing: 0.12em;
+  font-weight: 500;
   color: var(--espresso);
 }
 
 .hero__city {
   margin-top: 0.35rem;
-  font-family: var(--font-serif-en);
-  font-size: 0.85rem;
-  letter-spacing: 0.26em;
+  font-family: var(--in-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #8c6f3c;
+  color: #7d612f;
 }
 
 .hero__rsvp {
   margin-top: 2rem;
   display: inline-flex;
   padding: 0.85rem 2.2rem;
-  border: 1px solid #8c6f3c;
+  border: 1px solid #7d612f;
   color: #6f5629;
   text-decoration: none;
-  font-family: var(--font-serif-en);
-  font-size: 0.8rem;
+  font-family: var(--in-label);
+  font-size: 0.7rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   transition: background 0.35s ease, color 0.35s ease;
 }
 
 .hero__rsvp:hover {
-  background: #8c6f3c;
+  background: #7d612f;
   color: #fffdf8;
 }
 
@@ -204,7 +207,7 @@
 body[data-lang="ar"] .hero__eyebrow,
 body[data-lang="ar"] .hero__city,
 body[data-lang="ar"] .hero__rsvp {
-  font-family: var(--font-body-ar);
+  font-family: var(--in-body-ar);
   letter-spacing: 0.04em;
   text-transform: none;
   font-size: 1rem;
@@ -212,12 +215,12 @@ body[data-lang="ar"] .hero__rsvp {
 
 body[data-lang="ar"] .hero__parents,
 body[data-lang="ar"] .hero__date {
-  font-family: var(--font-display-ar);
+  font-family: var(--in-display-ar);
   letter-spacing: 0.01em;
 }
 
 body[data-lang="ar"] .hero__pleasure {
-  font-family: var(--font-display-ar);
+  font-family: var(--in-display-ar);
   font-style: normal;
   line-height: 1.8;
   max-width: 24ch;
@@ -225,7 +228,7 @@ body[data-lang="ar"] .hero__pleasure {
 
 body[data-lang="ar"] .hero__name,
 body[data-lang="ar"] .hero__amp {
-  font-family: var(--font-display-ar);
+  font-family: var(--in-display-ar);
   font-style: normal;
   font-weight: 600;
   letter-spacing: 0;

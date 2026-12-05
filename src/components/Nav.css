@@ -28,7 +28,7 @@
 }
 
 .site-nav__brand {
-  font-family: var(--font-display-en);
+  font-family: var(--in-display);
   font-style: italic;
   font-size: 1.05rem;
   letter-spacing: 0.12em;
@@ -46,9 +46,9 @@
 
 .site-nav__links a {
   text-decoration: none;
-  font-family: var(--font-serif-en);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  font-family: var(--in-label);
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   font-weight: 500;
   color: var(--ink-soft);
@@ -56,7 +56,7 @@
 }
 
 .site-nav__links a:hover {
-  color: #8c6f3c;
+  color: #7d612f;
 }
 
 .site-nav__tools {
@@ -64,7 +64,7 @@
 }
 
 body[data-lang="ar"] .site-nav__links a {
-  font-family: var(--font-body-ar);
+  font-family: var(--in-body-ar);
   letter-spacing: 0.05em;
   text-transform: none;
   font-size: 0.95rem;
