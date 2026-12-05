@@ -1,0 +1,64 @@
+.lang-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(42, 34, 28, 0.18);
+  background: rgba(246, 240, 230, 0.72);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.lang-toggle--light {
+  border-color: rgba(246, 240, 230, 0.28);
+  background: rgba(28, 23, 19, 0.28);
+  color: var(--ivory);
+}
+
+.lang-toggle button {
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.45;
+  padding: 0.2rem 0.15rem;
+  transition: opacity 0.35s var(--ease-soft);
+}
+
+.lang-toggle--dark button {
+  color: var(--ink-soft);
+}
+
+.lang-toggle button.is-active {
+  opacity: 1;
+  color: var(--espresso);
+}
+
+.lang-toggle--light button.is-active {
+  color: var(--champagne-soft);
+}
+
+.lang-toggle__rule {
+  width: 1px;
+  height: 0.75rem;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.lang-toggle__glow {
+  display: none;
+}
+
+body[data-lang="ar"] .lang-toggle button[class="is-active"],
+body[data-lang="en"] .lang-toggle button[class="is-active"] {
+  opacity: 1;
+}

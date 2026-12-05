@@ -1,0 +1,385 @@
+/* Layered photographic envelope — scales from 1211×1299 artwork */
+
+.envelope-sequence {
+  --paper: #efd8bd;
+  --ink: #4a3328;
+  --gold: #c9a063;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--paper);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.envelope-sequence__lang {
+  position: absolute;
+  top: max(0.85rem, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+}
+
+.photo-hero {
+  min-height: 100svh;
+  min-width: 100%;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--paper);
+}
+
+/*
+  Full-viewport cover stage.
+  Artwork is 1211×1299 — scale with max() so it always fills the screen
+  on both mobile and desktop (edges may crop slightly).
+*/
+.photo-hero__stage {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.photo-hero__scene {
+  --scale: max(100vw / 1211, 100svh / 1299);
+  --u: var(--scale);
+  position: absolute;
+  width: calc(1211 * var(--scale));
+  height: calc(1299 * var(--scale));
+  left: 50%;
+  top: 50%;
+  /* Slight downward bias keeps envelope + OPEN INVITATION + arrow in frame when cropping */
+  translate: -50% calc(-50% - 2.2vh);
+}
+
+@media (orientation: portrait) {
+  .photo-hero__scene {
+    translate: -50% -50%;
+  }
+}
+
+.photo-hero__scene > * {
+  position: absolute;
+}
+
+.photo-hero__bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Envelope layers */
+.photo-hero__liner {
+  z-index: 1;
+  left: calc(203 * var(--u));
+  top: calc(345 * var(--u));
+  width: calc(811 * var(--u));
+  height: calc(361 * var(--u));
+  /* Pure V — no flat top bar that reads as a weird hinge line */
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+  background: linear-gradient(180deg, #3a2a1c 0%, #5c4030 40%, #7a5840 100%);
+  /* Fade out the hinge so the top edge never flashes as a hard stroke */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 4%,
+    rgba(0, 0, 0, 0.5) 12%,
+    #000 22%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 4%,
+    rgba(0, 0, 0, 0.5) 12%,
+    #000 22%
+  );
+}
+
+.photo-hero__card {
+  z-index: 2;
+  left: calc(247 * var(--u));
+  top: calc(385 * var(--u));
+  width: calc(723 * var(--u));
+  height: calc(460 * var(--u));
+  transition:
+    transform 1.25s cubic-bezier(0.3, 0.1, 0.2, 1) 0.75s,
+    box-shadow 0.6s ease 0.75s;
+}
+
+.photo-hero__pocket {
+  z-index: 3;
+  left: calc(203 * var(--u));
+  top: calc(345 * var(--u));
+  width: calc(811 * var(--u));
+  height: calc(521 * var(--u));
+  pointer-events: none;
+  display: block;
+}
+
+.photo-hero__flap-wrap {
+  z-index: 5;
+  left: calc(203 * var(--u));
+  top: calc(345 * var(--u));
+  width: calc(811 * var(--u));
+  height: calc(361 * var(--u));
+  perspective: calc(2200 * var(--u));
+  pointer-events: none;
+}
+
+.photo-hero__flap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.photo-hero__flap img,
+.photo-hero__flap-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: block;
+}
+
+.photo-hero__flap img {
+  transform: translateZ(1px);
+}
+
+.photo-hero__flap-back {
+  transform: rotateX(180deg) translateZ(1px);
+  background: #d3ab6e;
+  clip-path: polygon(
+    0.37% 1.108%,
+    99.63% 1.108%,
+    99.507% 12.742%,
+    50.185% 88.366%,
+    0.493% 10.803%
+  );
+  /* Soften the flat top so it doesn’t flash as a hard hinge stroke */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 3%,
+    #000 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%);
+}
+
+.photo-hero__flap-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    1.115% 1.434%,
+    98.886% 1.434%,
+    98.765% 12.894%,
+    50.183% 87.383%,
+    1.236% 10.984%
+  );
+  background: linear-gradient(0deg, #f6e9d0, #ecd6b0);
+}
+
+/* Invitation card face */
+.photo-hero__card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(40 * var(--u));
+  color: var(--ink);
+  background: linear-gradient(160deg, #fffaf0, #f8ecd7);
+}
+
+.photo-hero__card-face::before {
+  content: "";
+  position: absolute;
+  inset: calc(16 * var(--u));
+  border: calc(1.5 * var(--u)) solid var(--gold);
+  pointer-events: none;
+}
+
+.photo-hero__card-face > * {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  margin: 0;
+}
+
+.photo-hero__kicker {
+  font-size: calc(17 * var(--u));
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+body[data-lang="ar"] .photo-hero__kicker {
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: calc(20 * var(--u));
+  font-family: var(--font-body-ar, "Cormorant Garamond", Georgia, serif);
+}
+
+.photo-hero__names {
+  font-size: calc(72 * var(--u));
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: calc(18 * var(--u)) 0 calc(14 * var(--u)) !important;
+}
+
+body[data-lang="ar"] .photo-hero__names {
+  font-style: normal;
+  font-family: var(--font-display-ar, "Cormorant Garamond", Georgia, serif);
+  font-size: calc(68 * var(--u));
+}
+
+.photo-hero__line {
+  font-size: calc(22 * var(--u));
+  font-style: italic;
+}
+
+body[data-lang="ar"] .photo-hero__line {
+  font-style: normal;
+  letter-spacing: 0.02em;
+  font-size: calc(24 * var(--u));
+}
+
+.photo-hero__date {
+  font-size: calc(28 * var(--u));
+  margin-top: calc(22 * var(--u)) !important;
+  letter-spacing: 0.04em;
+}
+
+.photo-hero__place {
+  font-size: calc(18 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: calc(6 * var(--u)) !important;
+}
+
+body[data-lang="ar"] .photo-hero__place {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: calc(20 * var(--u));
+}
+
+/* Invisible hit targets — artwork pixel coords */
+.photo-hero__hit {
+  z-index: 9;
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-hero__hit:disabled {
+  cursor: default;
+}
+
+.photo-hero__hit:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.photo-hero__hit--envelope {
+  left: calc(207 * var(--u));
+  top: calc(349 * var(--u));
+  width: calc(803 * var(--u));
+  height: calc(512 * var(--u));
+}
+
+.photo-hero__hit--label {
+  left: calc(430 * var(--u));
+  top: calc(935 * var(--u));
+  width: calc(360 * var(--u));
+  height: calc(60 * var(--u));
+}
+
+.photo-hero__hit--arrow {
+  left: calc(563 * var(--u));
+  top: calc(1033 * var(--u));
+  width: calc(88 * var(--u));
+  height: calc(74 * var(--u));
+  border-radius: 50%;
+}
+
+/* Hover: flap lifts slightly */
+.photo-hero__stage:not(.is-open) .photo-hero__hit--envelope:hover ~ .photo-hero__flap-wrap .photo-hero__flap {
+  transform: rotateX(7deg);
+}
+
+/* Opening sequence */
+.photo-hero__stage.is-open .photo-hero__flap {
+  transform: rotateX(180deg);
+  transition: transform 1.25s cubic-bezier(0.6, 0.02, 0.25, 1);
+}
+
+.photo-hero__stage.flap-behind .photo-hero__flap-wrap {
+  z-index: 1;
+}
+
+.photo-hero__stage.is-open .photo-hero__card {
+  transform: translateY(calc(-290 * var(--u)));
+  box-shadow: 0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(90, 60, 30, 0.28);
+}
+
+.photo-hero__stage.is-open .photo-hero__card-face > * {
+  transition-delay: 1.7s;
+  opacity: 1;
+}
+
+.photo-hero__stage.is-open .photo-hero__card-face > :nth-child(2) {
+  transition-delay: 1.85s;
+}
+
+.photo-hero__stage.is-open .photo-hero__card-face > :nth-child(n + 3) {
+  transition-delay: 2s;
+}
+
+.photo-hero__stage.is-revealed .photo-hero__card {
+  z-index: 6;
+  transform: translateY(calc(35 * var(--u))) scale(1.2);
+  transition:
+    transform 1.1s cubic-bezier(0.45, 0, 0.2, 1),
+    box-shadow 0.6s ease;
+  box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(90, 60, 30, 0.35);
+}
+
+.photo-hero__stage.is-open .photo-hero__hit--envelope,
+.photo-hero__stage.is-open .photo-hero__hit--label {
+  pointer-events: none;
+}
+
+.photo-hero__stage:not(.is-revealed).is-open .photo-hero__card-face > * {
+  transition-delay: 1.7s;
+}
+
+.photo-hero__stage.is-revealed .photo-hero__card-face > * {
+  transition-delay: 0s;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-hero__scene *,
+  .photo-hero__scene {
+    transition: none !important;
+  }
+}

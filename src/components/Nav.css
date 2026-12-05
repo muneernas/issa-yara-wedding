@@ -1,0 +1,99 @@
+.site-nav {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+  transition:
+    background 0.5s var(--ease-soft),
+    border-color 0.5s var(--ease-soft),
+    backdrop-filter 0.5s var(--ease-soft),
+    opacity 0.5s var(--ease-soft);
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
+}
+
+.site-nav.is-live {
+  pointer-events: auto;
+}
+
+.site-nav.is-scrolled {
+  background: rgba(246, 240, 230, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom-color: rgba(42, 34, 28, 0.08);
+}
+
+.site-nav.is-cream {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  z-index: 55;
+  direction: ltr;
+}
+
+.site-nav__brand {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--ivory);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.site-nav.is-scrolled .site-nav__brand,
+.site-nav.is-cream .site-nav__brand {
+  color: var(--espresso);
+}
+
+.site-nav__links {
+  display: none;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2.4rem);
+}
+
+.site-nav__links a {
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: rgba(246, 240, 230, 0.78);
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.site-nav.is-scrolled .site-nav__links a,
+.site-nav.is-cream .site-nav__links a {
+  color: var(--ink-soft);
+}
+
+.site-nav__links a:hover {
+  color: var(--champagne-soft);
+}
+
+.site-nav.is-scrolled .site-nav__links a:hover {
+  color: var(--espresso);
+}
+
+.site-nav__tools {
+  justify-self: end;
+}
+
+body[data-lang="ar"] .site-nav__links a {
+  font-family: var(--font-body-ar);
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 860px) {
+  .site-nav__links {
+    display: flex;
+  }
+}
