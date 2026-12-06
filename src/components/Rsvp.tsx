@@ -22,16 +22,22 @@ const fill = (s: string, vars: Record<string, string | number>) =>
 function StepBloom() {
   return (
     <span className="rsvp__bloom" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none">
-        <circle cx="16" cy="16" r="3.2" fill="currentColor" opacity="0.95" />
-        <ellipse cx="16" cy="7.2" rx="3.4" ry="5.2" fill="currentColor" opacity="0.72" />
-        <ellipse cx="16" cy="24.8" rx="3.4" ry="5.2" fill="currentColor" opacity="0.72" />
-        <ellipse cx="7.2" cy="16" rx="5.2" ry="3.4" fill="currentColor" opacity="0.72" />
-        <ellipse cx="24.8" cy="16" rx="5.2" ry="3.4" fill="currentColor" opacity="0.72" />
-        <ellipse cx="9.6" cy="9.6" rx="4.2" ry="2.8" transform="rotate(-45 9.6 9.6)" fill="currentColor" opacity="0.55" />
-        <ellipse cx="22.4" cy="9.6" rx="4.2" ry="2.8" transform="rotate(45 22.4 9.6)" fill="currentColor" opacity="0.55" />
-        <ellipse cx="9.6" cy="22.4" rx="4.2" ry="2.8" transform="rotate(45 9.6 22.4)" fill="currentColor" opacity="0.55" />
-        <ellipse cx="22.4" cy="22.4" rx="4.2" ry="2.8" transform="rotate(-45 22.4 22.4)" fill="currentColor" opacity="0.55" />
+      <svg viewBox="0 0 32 32">
+        {/* Rounded 5-petal flower — clear daisy/rose silhouette */}
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="16"
+            cy="9.2"
+            rx="5.1"
+            ry="7.4"
+            fill="currentColor"
+            opacity="0.9"
+            transform={`rotate(${deg} 16 16)`}
+          />
+        ))}
+        <circle cx="16" cy="16" r="4.2" fill="currentColor" />
+        <circle cx="16" cy="16" r="2" fill="#f6e6dc" />
       </svg>
     </span>
   );

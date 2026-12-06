@@ -132,12 +132,12 @@
 
 .rsvp__bloom {
   flex: none;
-  width: 1.55rem;
-  height: 1.55rem;
+  width: 1.7rem;
+  height: 1.7rem;
   display: grid;
   place-items: center;
-  /* soft blush-peach petals — light bridal, still readable on cream card */
-  color: #e0b9a5;
+  /* soft blush petals */
+  color: #e8c4b4;
 }
 
 .rsvp__bloom svg {
