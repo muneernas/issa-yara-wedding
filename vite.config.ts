@@ -1,8 +1,8 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// GitHub Pages project site: https://muneernas.github.io/issa-yara-wedding/
+// Vercel root `/`; GitHub Pages project path when not on Vercel.
 export default defineConfig({
   plugins: [react()],
-  base: "/issa-yara-wedding/",
+  base: process.env.VERCEL ? "/" : "/issa-yara-wedding/",
 });

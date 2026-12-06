@@ -11,6 +11,8 @@ import { Nav } from "./components/Nav";
 import { MusicButton } from "./components/MusicButton";
 import { Botanical } from "./components/Botanical";
 import { Petals } from "./components/Petals";
+import { Admin } from "./components/Admin";
+import { isAdminPath } from "./lib/rsvp";
 import { playMusic } from "./lib/music";
 import "./App.css";
 
@@ -105,6 +107,10 @@ function Invitation() {
 }
 
 export default function App() {
+  if (isAdminPath()) {
+    return <Admin />;
+  }
+
   return (
     <LangProvider>
       <Invitation />

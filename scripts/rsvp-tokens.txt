@@ -1,0 +1,10 @@
+﻿# Permanent RSVP tokens (also seeded in db/schema.sql and /api/admin/setup)
+
+k7mN2pQx  1
+vR9wL4hT  2
+qH3cY8nB  3
+sD6fJ1mK  4
+pW5tA9xE  5
+zL2uG7rC  6
+
+# After deploy, open https://YOUR-DOMAIN/admin to copy full links.

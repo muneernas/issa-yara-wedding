@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+.tmp/
+.vercel
 tmp-envelope-refs/
 tmp-refs/
 
@@ -24,3 +29,5 @@ tmp-refs/
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*

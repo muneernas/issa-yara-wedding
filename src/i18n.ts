@@ -64,6 +64,7 @@ export type Copy = {
   rsvpNotOpen: string;
   rsvpNeedLink: string;
   rsvpNeedName: string;
+  rsvpNewReply: string;
   giftsEyebrow: string;
   giftsTitle: string;
   giftsNote: string;
@@ -139,6 +140,7 @@ export const copy: Record<Lang, Copy> = {
     rsvpNotOpen: "باب تأكيد الحضور سيُفتح قريباً.",
     rsvpNeedLink: "لتأكيد حضوركم، يرجى استخدام رابط الدعوة الشخصي الذي وصلكم.",
     rsvpNeedName: "يرجى كتابة اسم كل شخص سيحضر.",
+    rsvpNewReply: "رد جديد على هذا الرابط",
     giftsEyebrow: "هدايا",
     giftsTitle: "الهدايا",
     giftsNote: "حضوركم هو أجمل هدية نتلقاها.",
@@ -212,6 +214,7 @@ export const copy: Record<Lang, Copy> = {
     rsvpNotOpen: "RSVP will open very soon.",
     rsvpNeedLink: "To reply, please use the personal RSVP link that came with your invitation.",
     rsvpNeedName: "Please enter the name of each person attending.",
+    rsvpNewReply: "New reply on this link",
     giftsEyebrow: "Gifts",
     giftsTitle: "Gifts & Registry",
     giftsNote: "Your presence is the greatest gift we could receive.",

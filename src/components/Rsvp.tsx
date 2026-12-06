@@ -1,22 +1,21 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLang } from "../context/LangContext";
 import { wedding } from "../config";
+import {
+  clearStoredResponseId,
+  fetchRsvpLink,
+  loadStoredResponseId,
+  readRsvpToken,
+  saveStoredResponseId,
+  submitRsvp,
+} from "../lib/rsvp";
 import { Botanical } from "./Botanical";
 import "./Rsvp.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-type Status = "idle" | "sending" | "done" | "error";
-
-/** Personal link: ?name=Philip%20%26%20Nelli&seats=4 */
-function readGuest() {
-  const params = new URLSearchParams(window.location.search);
-  const name = params.get("name")?.trim() ?? "";
-  const seats = Math.floor(Number(params.get("seats")));
-  if (!name || !Number.isFinite(seats) || seats < 1) return null;
-  return { name, seats: Math.min(seats, 12) };
-}
+type Status = "loading" | "idle" | "sending" | "done" | "error" | "invalid";
 
 const fill = (s: string, vars: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
@@ -24,41 +23,72 @@ const fill = (s: string, vars: Record<string, string | number>) =>
 export function Rsvp() {
   const { t, lang } = useLang();
   const ar = lang === "ar";
-  const guest = useMemo(readGuest, []);
-  const storeKey = guest ? `rsvp:${guest.name}` : "";
+  const token = readRsvpToken();
 
-  const saved = useMemo(() => {
-    if (!storeKey) return null;
-    try {
-      return JSON.parse(localStorage.getItem(storeKey) ?? "null") as {
-        attending: boolean;
-      } | null;
-    } catch {
-      return null;
-    }
-  }, [storeKey]);
-
-  const [attending, setAttending] = useState<boolean | null>(saved ? saved.attending : null);
-  const [count, setCount] = useState(guest?.seats ?? 1);
+  const [maxGuests, setMaxGuests] = useState(0);
+  const [responseId, setResponseId] = useState<string | null>(null);
+  const [attending, setAttending] = useState<boolean | null>(null);
+  const [count, setCount] = useState(1);
   const [names, setNames] = useState<string[]>(() => Array(12).fill(""));
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<Status>(saved ? "done" : "idle");
+  const [status, setStatus] = useState<Status>(token ? "loading" : "invalid");
   const [error, setError] = useState("");
 
   const num = (n: number) => n.toLocaleString(ar ? "ar-EG" : "en");
   const deadline = ar ? wedding.rsvp.deadlineAr : wedding.rsvp.deadlineEn;
 
-  const seatsLine = guest
-    ? guest.seats === 1
+  useEffect(() => {
+    if (!token) {
+      setStatus("invalid");
+      return;
+    }
+
+    let cancelled = false;
+    const storedId = loadStoredResponseId(token);
+
+    (async () => {
+      try {
+        const info = await fetchRsvpLink(token, storedId);
+        if (cancelled) return;
+        setMaxGuests(info.maxGuests);
+        setCount(info.maxGuests);
+
+        if (info.previous) {
+          setResponseId(info.previous.id);
+          setAttending(info.previous.status === "accepted");
+          setCount(Math.max(1, info.previous.guest_count || info.maxGuests));
+          setNames((prev) => {
+            const next = [...prev];
+            info.previous!.attendee_names.forEach((n, i) => {
+              next[i] = n;
+            });
+            return next;
+          });
+          setMessage(info.previous.notes || "");
+          setStatus("done");
+        } else {
+          setStatus("idle");
+        }
+      } catch {
+        if (!cancelled) setStatus("invalid");
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
+
+  const seatsLine =
+    maxGuests === 1
       ? t.rsvpSeats1
-      : guest.seats === 2
+      : maxGuests === 2
         ? t.rsvpSeats2
-        : fill(t.rsvpSeatsMany, { n: num(guest.seats) })
-    : "";
+        : fill(t.rsvpSeatsMany, { n: num(maxGuests) });
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!guest || attending === null) return;
+    if (!token || attending === null || maxGuests < 1) return;
     setError("");
 
     const going = attending ? names.slice(0, count).map((n) => n.trim()) : [];
@@ -66,49 +96,40 @@ export function Rsvp() {
       setError(t.rsvpNeedName);
       return;
     }
-    if (!wedding.rsvp.endpoint) {
-      setStatus("error");
-      setError(t.rsvpNotOpen);
-      return;
-    }
 
     setStatus("sending");
     try {
-      await fetch(wedding.rsvp.endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          invitedAs: guest.name,
-          seatsReserved: guest.seats,
-          attending,
-          attendingCount: attending ? count : 0,
-          guests: going,
-          message: message.trim(),
-          language: lang,
-          submittedAt: new Date().toISOString(),
-        }),
+      const result = await submitRsvp(token, {
+        attending,
+        guestCount: attending ? count : 0,
+        attendeeNames: going,
+        notes: message.trim(),
+        language: lang,
+        responseId,
       });
-      try {
-        localStorage.setItem(storeKey, JSON.stringify({ attending }));
-      } catch {
-        /* private mode: ignore */
-      }
+      saveStoredResponseId(token, result.id);
+      setResponseId(result.id);
       setStatus("done");
-    } catch {
+    } catch (err) {
       setStatus("error");
-      setError(t.rsvpError);
+      setError(err instanceof Error ? err.message : t.rsvpError);
     }
   };
 
   const reset = () => {
-    try {
-      localStorage.removeItem(storeKey);
-    } catch {
-      /* ignore */
-    }
     setStatus("idle");
+    // Keep responseId so a resubmit updates the same record for this browser.
+  };
+
+  const startFresh = () => {
+    if (token) clearStoredResponseId(token);
+    setResponseId(null);
     setAttending(null);
+    setCount(maxGuests || 1);
+    setNames(Array(12).fill(""));
+    setMessage("");
+    setError("");
+    setStatus("idle");
   };
 
   return (
@@ -141,7 +162,9 @@ export function Rsvp() {
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 1, ease, delay: 0.1 }}
       >
-        {!guest ? (
+        {status === "loading" ? (
+          <p className="rsvp__need">{t.rsvpSending}</p>
+        ) : status === "invalid" || !token ? (
           <p className="rsvp__need">{t.rsvpNeedLink}</p>
         ) : status === "done" ? (
           <div className="rsvp__done">
@@ -154,11 +177,13 @@ export function Rsvp() {
             <button type="button" className="rsvp__link" onClick={reset}>
               {t.rsvpChange}
             </button>
+            <button type="button" className="rsvp__link" onClick={startFresh} style={{ display: "block", marginInline: "auto" }}>
+              {t.rsvpNewReply}
+            </button>
           </div>
         ) : (
           <form className="rsvp__form" onSubmit={submit} noValidate>
             <div className="rsvp__who">
-              <p className="rsvp__dear">{fill(t.rsvpDear, { name: guest.name })}</p>
               <p className="rsvp__seats">{seatsLine}</p>
             </div>
 
@@ -197,15 +222,15 @@ export function Rsvp() {
                   transition={{ duration: 0.5, ease }}
                   style={{ overflow: "hidden" }}
                 >
-                  {guest.seats > 1 && (
+                  {maxGuests > 1 && (
                     <fieldset className="rsvp__step">
                       <legend>
                         <span className="rsvp__num">2</span>
                         {t.rsvpStep2}
-                        <em>({fill(t.rsvpUpTo, { n: num(guest.seats) })})</em>
+                        <em>({fill(t.rsvpUpTo, { n: num(maxGuests) })})</em>
                       </legend>
                       <div className="rsvp__counts">
-                        {Array.from({ length: guest.seats }, (_, i) => i + 1).map((n) => (
+                        {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
                           <button
                             key={n}
                             type="button"
@@ -222,7 +247,7 @@ export function Rsvp() {
 
                   <fieldset className="rsvp__step">
                     <legend>
-                      <span className="rsvp__num">{guest.seats > 1 ? 3 : 2}</span>
+                      <span className="rsvp__num">{maxGuests > 1 ? 3 : 2}</span>
                       {t.rsvpStep3}
                     </legend>
                     <div className="rsvp__names">
@@ -236,6 +261,7 @@ export function Rsvp() {
                             setNames((prev) => prev.map((v, j) => (j === i ? e.target.value : v)))
                           }
                           autoComplete="name"
+                          inputMode="text"
                         />
                       ))}
                     </div>

@@ -46,11 +46,9 @@ export const wedding = {
     deadlineISO: "2027-04-09",
     deadlineAr: "٩ نيسان ٢٠٢٧",
     deadlineEn: "April 9, 2027",
-    /** Google Apps Script web-app URL that stores replies (see scripts/rsvp-apps-script.gs). */
-    endpoint: "" as string,
   },
-  /** Paste the registry / gift link here to show the button. */
-  registryUrl: "" as string,
+  /** Amazon wedding registry (guest view). */
+  registryUrl: "https://www.amazon.com/wedding/share/Issayara" as string,
   dateISO: "2027-05-14",
   dateDisplay: {
     ar: "الجمعة ١٤ أيار ٢٠٢٧",

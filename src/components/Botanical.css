@@ -128,11 +128,67 @@
 }
 
 @media (max-width: 699px) {
+  /* Keep corners soft; hide the ones that clip or collide with cards on phones */
   .hero-euca {
     top: 3.6rem;
+    right: -2.4rem;
+    width: 72px;
   }
   .hero-olive {
     top: 4rem;
+    left: -2.8rem;
+    width: 120px;
+  }
+  .hero-flowers {
+    left: -28px;
+    width: 108px;
+  }
+  .hero-lemon,
+  .tl-lemon,
+  .tl-olive2,
+  .rv-olive2,
+  .gf-lemon,
+  .cl-flowers-r {
+    display: none;
+  }
+
+  .tl-euca {
+    left: -1.6rem;
+    width: 72px;
+  }
+  .tl-olive {
+    right: -2rem;
+    width: 86px;
+  }
+
+  .ga-jasmine {
+    left: -1.4rem;
+    width: 78px;
+  }
+  .ga-olive {
+    right: -1.2rem;
+    width: 58px;
+  }
+
+  .rv-olive {
+    top: 8%;
+    left: -3.2rem;
+    width: 110px;
+  }
+  .rv-euca {
+    right: -1.8rem;
+    width: 70px;
+  }
+
+  .gf-olive {
+    bottom: -0.4rem;
+    right: -2.2rem;
+    width: 100px;
+  }
+
+  .cl-flowers-l {
+    left: -18px;
+    width: 110px;
   }
 }
 
