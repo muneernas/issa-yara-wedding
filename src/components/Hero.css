@@ -247,16 +247,27 @@ body[data-lang="ar"] .hero__pleasure {
   max-width: 24ch;
 }
 
-body[data-lang="ar"] .hero__amp {
-  --amp-y: -0.16em;
-}
-
 body[data-lang="ar"] .hero__name,
 body[data-lang="ar"] .hero__amp {
   font-family: var(--in-display-ar);
   font-style: normal;
   font-weight: 600;
   letter-spacing: 0;
+}
+
+/* Arabic "و" should read as part of the names, not a floating gold & */
+body[data-lang="ar"] .hero__amp {
+  --amp-y: 0;
+  color: var(--espresso);
+  font-size: clamp(2.6rem, 10vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1;
+  align-self: center;
+  transform: none;
+  animation: none;
+  padding-inline: 0.08em;
+  position: relative;
+  top: 0.06em;
 }
 
 /* ---------- desktop ---------- */
@@ -368,4 +379,8 @@ body[data-lang="ar"] .hero__amp {
   .hero__amp {
     animation: none;
   }
+}
+
+body[data-lang="ar"] .hero__names {
+  gap: 0.12em 0.28em;
 }
