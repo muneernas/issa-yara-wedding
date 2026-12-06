@@ -10,16 +10,6 @@
     linear-gradient(165deg, #f7f1e2 0%, #e8efdc 48%, #f3efe4 100%);
 }
 
-/* inner dotted frame */
-.gifts::after {
-  content: "";
-  position: absolute;
-  inset: clamp(0.8rem, 2vw, 1.4rem);
-  border: 1px dashed rgba(76, 103, 64, 0.28);
-  border-radius: 6px;
-  pointer-events: none;
-}
-
 .gifts__inner {
   position: relative;
   z-index: 1;
