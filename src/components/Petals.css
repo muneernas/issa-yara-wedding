@@ -10,7 +10,7 @@
 .petal {
   position: absolute;
   top: -40px;
-  width: var(--size);
+  width: calc(var(--size) * 1.55);
   animation: petalFall var(--dur) linear infinite;
   animation-delay: var(--delay);
   opacity: 0;
@@ -27,7 +27,7 @@
   animation: petalFlutter var(--flutter) ease-in-out infinite alternate;
   animation-delay: var(--delay);
   transform-style: preserve-3d;
-  filter: hue-rotate(var(--hue)) drop-shadow(0 4px 5px rgba(120, 60, 60, 0.2));
+  filter: hue-rotate(var(--hue)) saturate(1.25) brightness(1.12) drop-shadow(0 4px 5px rgba(50, 80, 40, 0.25));
 }
 
 .petal img {

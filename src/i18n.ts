@@ -1,4 +1,4 @@
-﻿import { wedding, type Lang } from "./config";
+import { wedding, type Lang } from "./config";
 
 export type Copy = {
   openHint: string;
@@ -39,6 +39,37 @@ export type Copy = {
   galleryTitle: string;
   closingTitle: string;
   closingText: string;
+  navGifts: string;
+  rsvpEyebrow: string;
+  rsvpTitle: string;
+  rsvpDeadline: string;
+  rsvpDear: string;
+  rsvpSeats1: string;
+  rsvpSeats2: string;
+  rsvpSeatsMany: string;
+  rsvpStep1: string;
+  rsvpAccept: string;
+  rsvpDecline: string;
+  rsvpStep2: string;
+  rsvpStep3: string;
+  rsvpUpTo: string;
+  rsvpNamePlaceholder: string;
+  rsvpMessage: string;
+  rsvpSend: string;
+  rsvpSending: string;
+  rsvpThanksYes: string;
+  rsvpThanksNo: string;
+  rsvpChange: string;
+  rsvpError: string;
+  rsvpNotOpen: string;
+  rsvpNeedLink: string;
+  rsvpNeedName: string;
+  giftsEyebrow: string;
+  giftsTitle: string;
+  giftsNote: string;
+  giftsSub: string;
+  giftsButton: string;
+  sweetDreams: string;
   marriedLine: string;
   cityLine: string;
 };
@@ -83,6 +114,37 @@ export const copy: Record<Lang, Copy> = {
     galleryTitle: "لحظات من الطريق",
     closingTitle: "بانتظاركم",
     closingText: "سيسعدنا حضوركم ومشاركتنا فرحة هذا اليوم.",
+    navGifts: "الهدايا",
+    rsvpEyebrow: "تأكيد الحضور",
+    rsvpTitle: "هل ستشاركوننا فرحتنا؟",
+    rsvpDeadline: "يرجى تأكيد الحضور أو الاعتذار قبل {date}",
+    rsvpDear: "أهلاً {name}",
+    rsvpSeats1: "تم حجز مقعد واحد لكم",
+    rsvpSeats2: "تم حجز مقعدين لكم",
+    rsvpSeatsMany: "تم حجز {n} مقاعد لكم",
+    rsvpStep1: "هل ستحضرون؟",
+    rsvpAccept: "بكل سرور، سنحضر",
+    rsvpDecline: "نعتذر عن الحضور",
+    rsvpStep2: "كم شخصاً سيحضر؟",
+    rsvpStep3: "أسماء الحضور",
+    rsvpUpTo: "حتى {n}",
+    rsvpNamePlaceholder: "الاسم الكامل",
+    rsvpMessage: "رسالة للعروسين (اختياري)",
+    rsvpSend: "إرسال الرد",
+    rsvpSending: "جارٍ الإرسال…",
+    rsvpThanksYes: "شكراً لكم! بانتظاركم لنحتفل معاً.",
+    rsvpThanksNo: "سنفتقدكم. شكراً لإبلاغنا.",
+    rsvpChange: "تعديل الرد",
+    rsvpError: "تعذّر إرسال الرد. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.",
+    rsvpNotOpen: "باب تأكيد الحضور سيُفتح قريباً.",
+    rsvpNeedLink: "لتأكيد حضوركم، يرجى استخدام رابط الدعوة الشخصي الذي وصلكم.",
+    rsvpNeedName: "يرجى كتابة اسم كل شخص سيحضر.",
+    giftsEyebrow: "هدايا",
+    giftsTitle: "الهدايا",
+    giftsNote: "حضوركم هو أجمل هدية نتلقاها.",
+    giftsSub: "وإن رغبتم في مشاركتنا الفرحة بهدية، يسعدنا أن تتفضّلوا بزيارة قائمة هدايانا.",
+    giftsButton: "قائمة الهدايا",
+    sweetDreams: "نوماً هنيئاً لأطفالكم",
     marriedLine: "حفل زفافهما",
     cityLine: "عمّان، الأردن",
   },
@@ -125,6 +187,37 @@ export const copy: Record<Lang, Copy> = {
     galleryTitle: "Moments Along the Way",
     closingTitle: "See You There",
     closingText: "We would be delighted to celebrate this day with you.",
+    navGifts: "Gifts",
+    rsvpEyebrow: "RSVP",
+    rsvpTitle: "Will You Join Us?",
+    rsvpDeadline: "Kindly reply by {date}",
+    rsvpDear: "Dear {name}",
+    rsvpSeats1: "We have reserved 1 seat for you",
+    rsvpSeats2: "We have reserved 2 seats for you",
+    rsvpSeatsMany: "We have reserved {n} seats for you",
+    rsvpStep1: "Will you be attending?",
+    rsvpAccept: "Joyfully accept",
+    rsvpDecline: "Regretfully decline",
+    rsvpStep2: "How many will attend?",
+    rsvpStep3: "Names of those attending",
+    rsvpUpTo: "up to {n}",
+    rsvpNamePlaceholder: "Full name",
+    rsvpMessage: "A note for the couple (optional)",
+    rsvpSend: "Send my reply",
+    rsvpSending: "Sending…",
+    rsvpThanksYes: "Thank you! We can't wait to celebrate with you.",
+    rsvpThanksNo: "We will miss you. Thank you for letting us know.",
+    rsvpChange: "Change my reply",
+    rsvpError: "We couldn't send your reply. Please try again or contact us directly.",
+    rsvpNotOpen: "RSVP will open very soon.",
+    rsvpNeedLink: "To reply, please use the personal RSVP link that came with your invitation.",
+    rsvpNeedName: "Please enter the name of each person attending.",
+    giftsEyebrow: "Gifts",
+    giftsTitle: "Gifts & Registry",
+    giftsNote: "Your presence is the greatest gift we could receive.",
+    giftsSub: "Should you wish to honour us with a gift, you are warmly welcome to visit our registry.",
+    giftsButton: "View our registry",
+    sweetDreams: "Sweet dreams to your little ones",
     marriedLine: "Are getting married",
     cityLine: "Amman, Jordan",
   },

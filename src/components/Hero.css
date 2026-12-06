@@ -6,8 +6,9 @@
   padding: clamp(5.5rem, 12vh, 7rem) 1.25rem clamp(3rem, 8vh, 5rem);
   overflow: hidden;
   background:
-    radial-gradient(ellipse 70% 55% at 85% 0%, rgba(255, 224, 160, 0.55), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 0% 55%, rgba(214, 232, 240, 0.6), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 85% 0%, rgba(255, 232, 170, 0.5), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 0% 55%, rgba(190, 214, 170, 0.5), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 100% 90%, rgba(214, 232, 200, 0.55), transparent 70%),
     linear-gradient(180deg, #fffdf8 0%, #fdf7ea 55%, #fffdf8 100%);
 }
 
@@ -91,7 +92,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: #7d612f;
+  color: var(--sage-deep);
   margin-bottom: 1rem;
 }
 
@@ -119,7 +120,7 @@
   margin-top: 1.4rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 0.15em 0.35em;
   font-weight: 500;
@@ -181,28 +182,48 @@
   font-size: 0.7rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #7d612f;
+  color: var(--sage-deep);
+}
+
+.hero__rsvp-wrap {
+  margin-top: 2rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
 }
 
 .hero__rsvp {
-  margin-top: 2rem;
   display: inline-flex;
-  padding: 0.85rem 2.2rem;
-  border: 1px solid #7d612f;
-  color: #6f5629;
+  padding: 1rem 2.8rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--sage-600), var(--sage-700));
+  color: #fffdf8;
   text-decoration: none;
   font-family: var(--in-label);
-  font-size: 0.7rem;
-  letter-spacing: 0.28em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  transition: background 0.35s ease, color 0.35s ease;
+  box-shadow: 0 16px 28px -14px rgba(40, 70, 35, 0.85);
+  transition: transform 0.3s var(--ease-luxe), box-shadow 0.3s ease;
 }
 
 .hero__rsvp:hover {
-  background: #7d612f;
-  color: #fffdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 22px 32px -14px rgba(40, 70, 35, 0.9);
 }
 
+.hero__rsvp-note {
+  font-family: var(--in-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--sage-700);
+}
+
+body[data-lang="ar"] .hero__rsvp-note {
+  font-family: var(--in-body-ar);
+  font-style: normal;
+}
 /* ---------- Arabic ---------- */
 body[data-lang="ar"] .hero__eyebrow,
 body[data-lang="ar"] .hero__city,
@@ -224,6 +245,10 @@ body[data-lang="ar"] .hero__pleasure {
   font-style: normal;
   line-height: 1.8;
   max-width: 24ch;
+}
+
+body[data-lang="ar"] .hero__amp {
+  --amp-y: -0.16em;
 }
 
 body[data-lang="ar"] .hero__name,
@@ -321,15 +346,17 @@ body[data-lang="ar"] .hero__amp {
 
 .hero__amp {
   display: inline-block;
+  line-height: 1;
+  --amp-y: -0.04em;
   animation: ampBeat 3.2s ease-in-out infinite;
 }
 
 @keyframes ampBeat {
   0%, 100% {
-    transform: scale(1);
+    transform: translateY(var(--amp-y, 0)) scale(1);
   }
   50% {
-    transform: scale(1.14);
+    transform: translateY(var(--amp-y, 0)) scale(1.14);
   }
 }
 

@@ -42,8 +42,15 @@ export const wedding = {
     periodEn: "PM",
     mapQuery: "InterContinental Amman",
   },
-  /** Leave empty to hide the RSVP buttons. Set to a WhatsApp / form link to show them. */
-  rsvpUrl: "" as string,
+  rsvp: {
+    deadlineISO: "2027-04-09",
+    deadlineAr: "٩ نيسان ٢٠٢٧",
+    deadlineEn: "April 9, 2027",
+    /** Google Apps Script web-app URL that stores replies (see scripts/rsvp-apps-script.gs). */
+    endpoint: "" as string,
+  },
+  /** Paste the registry / gift link here to show the button. */
+  registryUrl: "" as string,
   dateISO: "2027-05-14",
   dateDisplay: {
     ar: "الجمعة ١٤ أيار ٢٠٢٧",

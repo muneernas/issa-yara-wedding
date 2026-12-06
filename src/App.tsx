@@ -5,11 +5,12 @@ import { EnvelopeOpeningSequence } from "./components/envelope";
 import { Hero } from "./components/Hero";
 import { Timeline } from "./components/Timeline";
 import { Gallery } from "./components/Gallery";
+import { Rsvp } from "./components/Rsvp";
+import { Gifts } from "./components/Gifts";
 import { Nav } from "./components/Nav";
 import { MusicButton } from "./components/MusicButton";
 import { Botanical } from "./components/Botanical";
 import { Petals } from "./components/Petals";
-import { wedding } from "./config";
 import { playMusic } from "./lib/music";
 import "./App.css";
 
@@ -72,10 +73,12 @@ function Invitation() {
         <Hero phase={heroPhase} />
         <Timeline />
         <Gallery />
+        <Rsvp />
+        <Gifts />
 
-        <section className="closing" id="rsvp">
-          <Botanical name="wildflowers" className="cl-flowers-l" origin="50% 100%" sway={1.6} delay={0.5} speed={0} />
-          <Botanical name="wildflowers" className="cl-flowers-r" flip origin="50% 100%" sway={1.6} delay={2} speed={0} />
+        <section className="closing" id="closing">
+          <Botanical name="white-flowers" className="cl-flowers-l" origin="50% 100%" sway={1.6} delay={0.5} speed={0} />
+          <Botanical name="white-flowers" className="cl-flowers-r" flip origin="50% 100%" sway={1.6} delay={2} speed={0} />
           <Petals count={6} />
           <motion.div
             className="closing__inner"
@@ -90,16 +93,10 @@ function Invitation() {
             <p className="closing__names">
               {t.groomFirst} <span>{t.and}</span> {t.brideFirst}
             </p>
-            {wedding.rsvpUrl && (
-              <a
-                className="closing__rsvp"
-                href={wedding.rsvpUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t.rsvp}
-              </a>
-            )}
+            <p className="closing__sweet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor" /></svg>
+              {t.sweetDreams}
+            </p>
           </motion.div>
         </section>
       </main>

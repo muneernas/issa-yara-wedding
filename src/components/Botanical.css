@@ -31,49 +31,88 @@
 /* ---------------- placements ---------------- */
 
 /* hero */
-.hero-lemon {
+.hero-olive {
   top: 2.5rem;
-  left: -2.5rem;
-  width: clamp(150px, 25vw, 400px);
+  left: -3rem;
+  width: clamp(150px, 24vw, 380px);
 }
-.hero-bougain {
+.hero-euca {
   top: -1rem;
-  right: -1.5rem;
-  width: clamp(105px, 17vw, 300px);
+  right: -1.2rem;
+  width: clamp(90px, 13vw, 220px);
 }
 .hero-flowers {
   bottom: -8px;
   left: clamp(-20px, 1vw, 12px);
-  width: clamp(120px, 16vw, 280px);
+  width: clamp(130px, 17vw, 300px);
+}
+.hero-lemon {
+  bottom: 7%;
+  right: -3.2rem;
+  width: clamp(100px, 15vw, 260px);
 }
 
 /* timeline */
-.tl-olive {
-  top: 6%;
-  left: -3rem;
-  width: clamp(110px, 22vw, 340px);
+.tl-euca {
+  top: -0.5rem;
+  left: -1rem;
+  width: clamp(90px, 14vw, 230px);
 }
-.tl-bougain {
-  top: -1rem;
-  right: -2rem;
-  width: clamp(90px, 15vw, 260px);
+.tl-olive {
+  top: 10%;
+  right: -3rem;
+  width: clamp(110px, 21vw, 330px);
 }
 .tl-lemon {
   bottom: 3%;
-  right: -3rem;
+  left: -3rem;
   width: clamp(110px, 20vw, 320px);
+}
+.tl-olive2 {
+  bottom: 7%;
+  right: -3rem;
+  width: clamp(100px, 16vw, 260px);
 }
 
 /* gallery */
-.ga-bougain {
+.ga-jasmine {
   top: -1rem;
-  left: -2rem;
-  width: clamp(90px, 15vw, 260px);
+  left: -1rem;
+  width: clamp(100px, 15vw, 250px);
 }
 .ga-olive {
-  top: 2%;
+  top: 3%;
   right: -3rem;
   width: clamp(120px, 21vw, 330px);
+}
+
+/* rsvp */
+.rv-olive {
+  top: 12%;
+  left: -3rem;
+  width: clamp(110px, 20vw, 320px);
+}
+.rv-euca {
+  top: -0.5rem;
+  right: -1rem;
+  width: clamp(90px, 14vw, 230px);
+}
+.rv-olive2 {
+  bottom: 5%;
+  right: -3rem;
+  width: clamp(100px, 17vw, 280px);
+}
+
+/* gifts */
+.gf-lemon {
+  top: 10%;
+  left: -3rem;
+  width: clamp(100px, 18vw, 300px);
+}
+.gf-olive {
+  bottom: 6%;
+  right: -3rem;
+  width: clamp(110px, 19vw, 300px);
 }
 
 /* closing */
@@ -88,17 +127,17 @@
   width: clamp(130px, 22vw, 360px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .botanical__img {
-    animation: none;
+@media (max-width: 699px) {
+  .hero-euca {
+    top: 3.6rem;
+  }
+  .hero-olive {
+    top: 4rem;
   }
 }
 
-@media (max-width: 699px) {
-  .hero-bougain {
-    top: 3.6rem;
-  }
-  .hero-lemon {
-    top: 4rem;
+@media (prefers-reduced-motion: reduce) {
+  .botanical__img {
+    animation: none;
   }
 }

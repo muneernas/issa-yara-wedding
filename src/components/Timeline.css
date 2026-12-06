@@ -3,10 +3,9 @@
   padding: clamp(4.5rem, 10vw, 7.5rem) 1.25rem;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 45% 35% at 0% 20%, rgba(255, 205, 220, 0.38), transparent 70%),
-    radial-gradient(ellipse 45% 30% at 100% 60%, rgba(255, 233, 150, 0.45), transparent 70%),
-    radial-gradient(ellipse 45% 30% at 0% 85%, rgba(205, 228, 242, 0.5), transparent 70%),
-    #fffdf8;
+    radial-gradient(ellipse 45% 30% at 100% 60%, rgba(255, 238, 180, 0.5), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 0% 15%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, var(--sage-100), var(--sage-200));
 }
 
 .timeline__head {
@@ -72,7 +71,7 @@
   place-items: center;
   background: #fffdf8;
   border: 1px solid rgba(176, 142, 78, 0.75);
-  color: #7d612f;
+  color: var(--sage-deep);
   box-shadow: 0 0 0 6px #fffdf8, 0 8px 20px -8px rgba(120, 90, 40, 0.4);
 }
 
@@ -104,7 +103,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #7d612f;
+  color: var(--sage-deep);
 }
 
 .timeline__card {
@@ -152,7 +151,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #7d612f;
+  color: var(--sage-deep);
 }
 
 .timeline__map i {
@@ -227,7 +226,7 @@ body[data-lang="ar"] .timeline__map {
   width: 2px;
   transform-origin: top;
   border-radius: 2px;
-  background: linear-gradient(180deg, #f0b84a, #e0508f);
+  background: linear-gradient(180deg, #d9b45a, #6b8a5a);
   box-shadow: 0 0 12px rgba(240, 150, 90, 0.55);
 }
 
@@ -240,7 +239,7 @@ body[data-lang="ar"] .timeline__map {
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  border: 1px solid rgba(224, 80, 143, 0.55);
+  border: 1px solid rgba(107, 138, 90, 0.6);
   animation: nodePing 3.4s ease-out infinite;
   pointer-events: none;
 }
@@ -265,8 +264,8 @@ body[data-lang="ar"] .timeline__map {
 }
 
 .timeline__card:hover {
-  border-color: rgba(224, 120, 150, 0.5);
-  box-shadow: 0 28px 50px -24px rgba(200, 90, 120, 0.4);
+  border-color: rgba(107, 138, 90, 0.55);
+  box-shadow: 0 28px 50px -24px rgba(70, 105, 60, 0.4);
 }
 
 .timeline__dot svg {
@@ -292,4 +291,16 @@ body[data-lang="ar"] .timeline__map {
   .timeline__progress {
     inset-inline-start: calc(50% - 1px);
   }
+}
+
+/* curved edge from the cream hero above */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: -5%;
+  height: clamp(28px, 5vw, 64px);
+  background: #fffdf8;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  pointer-events: none;
 }

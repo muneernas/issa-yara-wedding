@@ -17,7 +17,7 @@ const items = [
 type Props = { count?: number };
 
 export function Petals({ count = items.length }: Props) {
-  const src = asset("decor/petal.webp");
+  const src = asset("decor/olive-leaf.webp");
   return (
     <div className="petals" aria-hidden="true">
       {items.slice(0, count).map((p, i) => (

@@ -32,9 +32,10 @@ export function Hero({ phase }: Props) {
     <section className="hero" id="top" aria-label="Invitation">
       <div className="hero__sun" aria-hidden="true" />
       <div className="hero__rays" aria-hidden="true" />
-      <Botanical name="lemon-branch" className="hero-lemon" origin="0% 35%" sway={2.2} speed={22} />
-      <Botanical name="bougainvillea-branch" className="hero-bougain" origin="100% 8%" sway={2.6} delay={1.5} speed={18} />
-      <Botanical name="wildflowers" className="hero-flowers" origin="50% 100%" sway={1.6} delay={0.8} speed={0} />
+      <Botanical name="olive-branch" className="hero-olive" origin="0% 85%" sway={2.2} speed={22} />
+      <Botanical name="eucalyptus-drape" className="hero-euca" origin="85% 0%" sway={2.6} delay={1.5} speed={18} />
+      <Botanical name="white-flowers" className="hero-flowers" origin="50% 100%" sway={1.6} delay={0.8} speed={0} />
+      <Botanical name="lemon-branch" className="hero-lemon" flip origin="0% 35%" sway={2.2} delay={2} speed={16} />
       <Petals count={7} />
       <div className="hero__grain paper-grain" aria-hidden="true" />
 
@@ -146,20 +147,23 @@ export function Hero({ phase }: Props) {
 
           <Countdown visible={ready} />
 
-          {wedding.rsvpUrl && (
-            <motion.a
-              className="hero__rsvp"
-              href={wedding.rsvpUrl}
-              target="_blank"
-              rel="noreferrer"
-              custom={1.5}
-              variants={fadeUp}
-              initial="hidden"
-              animate={anim}
-            >
+          <motion.div
+            className="hero__rsvp-wrap"
+            custom={1.5}
+            variants={fadeUp}
+            initial="hidden"
+            animate={anim}
+          >
+            <a className="hero__rsvp" href="#rsvp">
               <span>{t.rsvp}</span>
-            </motion.a>
-          )}
+            </a>
+            <p className="hero__rsvp-note">
+              {t.rsvpDeadline.replace(
+                "{date}",
+                lang === "ar" ? wedding.rsvp.deadlineAr : wedding.rsvp.deadlineEn,
+              )}
+            </p>
+          </motion.div>
         </div>
       </div>
     </section>

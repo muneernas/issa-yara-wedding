@@ -50,9 +50,10 @@ export function Timeline() {
 
   return (
     <section className="timeline" id="details" aria-labelledby="timeline-title">
-      <Botanical name="olive-branch" className="tl-olive" origin="0% 85%" sway={2} speed={26} />
-      <Botanical name="bougainvillea-branch" className="tl-bougain" origin="100% 8%" sway={2.6} delay={1.2} speed={20} />
-      <Botanical name="lemon-branch" className="tl-lemon" flip origin="0% 35%" sway={2.2} delay={2.4} speed={24} />
+      <Botanical name="eucalyptus-drape" className="tl-euca" flip origin="15% 0%" sway={2.4} speed={18} />
+      <Botanical name="olive-branch" className="tl-olive" flip origin="100% 85%" sway={2} delay={0.8} speed={26} />
+      <Botanical name="lemon-branch" className="tl-lemon" origin="0% 35%" sway={2.2} delay={1.6} speed={22} />
+      <Botanical name="olive-branch" className="tl-olive2" flip origin="100% 85%" sway={1.8} delay={2.6} speed={20} />
 
       <motion.div
         className="timeline__head"

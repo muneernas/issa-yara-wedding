@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { useLang } from "../context/LangContext";
-import { wedding } from "../config";
 import { LangToggle } from "./LangToggle";
 import "./Nav.css";
 
@@ -15,7 +14,8 @@ export function Nav({ visible, scrolled }: Props) {
   const links = [
     { href: "#details", label: t.navDetails },
     { href: "#gallery", label: t.navGallery },
-    ...(wedding.rsvpUrl ? [{ href: "#rsvp", label: t.navRsvp }] : []),
+    { href: "#rsvp", label: t.navRsvp },
+    { href: "#gifts", label: t.navGifts },
   ];
 
   return (

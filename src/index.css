@@ -27,6 +27,17 @@
   --font-display-ar: "Noto Naskh Arabic", "Amiri", serif;
   --font-body-ar: "Noto Naskh Arabic", "Amiri", serif;
 
+  /* inside-the-site palette: calm summer sage + cream + soft gold */
+  --sage-50: #f4f8ef;
+  --sage-100: #e8f0df;
+  --sage-200: #d4e2c6;
+  --sage-300: #b9cfa6;
+  --sage-500: #8aa577;
+  --sage-600: #6b8a5a;
+  --sage-700: #557348;
+  --sage-deep: #3f5a36;
+  --leaf: #7e9a6c;
+
   /* inside-the-site typography */
   --in-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --in-serif: "Cormorant Garamond", Georgia, serif;

@@ -50,7 +50,7 @@
   font-size: 0.58rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #7d612f;
+  color: var(--sage-deep);
 }
 
 .countdown__soon {
