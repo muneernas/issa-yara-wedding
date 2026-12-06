@@ -17,10 +17,23 @@ export function fail(res: VercelResponse, status: number, error: string) {
 }
 
 export function readJson<T>(req: VercelRequest): T {
-  if (typeof req.body === "string") {
-    return JSON.parse(req.body || "{}") as T;
+  const body = req.body;
+  if (body == null || body === "") return {} as T;
+  if (typeof body === "string") {
+    try {
+      return JSON.parse(body) as T;
+    } catch {
+      return {} as T;
+    }
   }
-  return (req.body ?? {}) as T;
+  if (Buffer.isBuffer(body)) {
+    try {
+      return JSON.parse(body.toString("utf8") || "{}") as T;
+    } catch {
+      return {} as T;
+    }
+  }
+  return body as T;
 }
 
 export function requireAdmin(req: VercelRequest, res: VercelResponse): boolean {
