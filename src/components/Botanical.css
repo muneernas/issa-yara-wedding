@@ -93,16 +93,16 @@
   right: -1rem;
   width: clamp(90px, 14vw, 230px);
 }
-/* gifts — peach/apricot tones, no lemon */
-.gf-lemon {
-  top: -0.5rem;
-  left: -1.5rem;
-  width: clamp(90px, 14vw, 220px);
-}
-.gf-olive {
-  bottom: -0.5rem;
-  right: -3rem;
+/* gifts — maroon / rosy florals */
+.gf-roses {
+  top: -1rem;
+  left: -1.2rem;
   width: clamp(120px, 18vw, 280px);
+}
+.gf-roses-b {
+  bottom: -0.8rem;
+  right: -1.6rem;
+  width: clamp(110px, 16vw, 250px);
 }
 
 /* closing */
@@ -135,9 +135,19 @@
   }
   .hero-lemon,
   .tl-olive2,
-  .gf-lemon,
   .cl-flowers-r {
     display: none;
+  }
+
+  .gf-roses {
+    top: -0.4rem;
+    left: -1.8rem;
+    width: 112px;
+  }
+  .gf-roses-b {
+    bottom: -0.6rem;
+    right: -1.8rem;
+    width: 96px;
   }
 
   .tl-euca {
@@ -166,12 +176,6 @@
   .rv-euca {
     right: -1.8rem;
     width: 70px;
-  }
-
-  .gf-olive {
-    bottom: -0.4rem;
-    right: -2.2rem;
-    width: 100px;
   }
 
   .cl-flowers-l {
