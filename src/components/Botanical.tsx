@@ -6,9 +6,13 @@ import "./Botanical.css";
 export type BotanicalName =
   | "lemon-branch"
   | "eucalyptus-drape"
-  | "olive-branch"
+  | "olive-long"
   | "jasmine-vine"
-  | "white-flowers";
+  | "daisies"
+  | "peach-cascade"
+  | "apricot-cluster"
+  | "burgundy-cascade"
+  | "green-garland";
 
 type Props = {
   name: BotanicalName;

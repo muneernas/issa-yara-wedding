@@ -77,8 +77,8 @@ function Invitation() {
         <Gifts />
 
         <section className="closing" id="closing">
-          <Botanical name="white-flowers" className="cl-flowers-l" origin="50% 100%" sway={1.6} delay={0.5} speed={0} />
-          <Botanical name="white-flowers" className="cl-flowers-r" flip origin="50% 100%" sway={1.6} delay={2} speed={0} />
+          <Botanical name="daisies" className="cl-flowers-l" origin="50% 100%" sway={1.6} delay={0.5} speed={0} />
+          <Botanical name="daisies" className="cl-flowers-r" flip origin="50% 100%" sway={1.6} delay={2} speed={0} />
           <Petals count={6} />
           <motion.div
             className="closing__inner"

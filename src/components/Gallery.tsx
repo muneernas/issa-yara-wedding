@@ -46,7 +46,7 @@ export function Gallery() {
   return (
     <section className="gallery" id="gallery" aria-labelledby="gallery-title">
       <Botanical name="jasmine-vine" className="ga-jasmine" origin="0% 0%" sway={2.2} delay={0.6} speed={20} />
-      <Botanical name="olive-branch" className="ga-olive" flip origin="100% 85%" sway={2} delay={1.8} speed={26} />
+      <Botanical name="green-garland" className="ga-olive" origin="30% 0%" sway={2} delay={1.8} speed={26} />
 
       <motion.div
         className="gallery__head"

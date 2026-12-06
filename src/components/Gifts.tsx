@@ -11,8 +11,8 @@ export function Gifts() {
 
   return (
     <section className="gifts" id="gifts" aria-labelledby="gifts-title">
-      <Botanical name="lemon-branch" className="gf-lemon" origin="0% 35%" sway={2.2} speed={20} />
-      <Botanical name="olive-branch" className="gf-olive" flip origin="100% 85%" sway={2} delay={1.6} speed={24} />
+      <Botanical name="burgundy-cascade" className="gf-lemon" origin="0% 0%" sway={2.2} speed={20} />
+      <Botanical name="lemon-branch" className="gf-olive" flip origin="100% 40%" sway={2} delay={1.6} speed={24} />
 
       <motion.div
         className="gifts__inner"
