@@ -37,6 +37,10 @@ export type Copy = {
   viewMap: string;
   galleryEyebrow: string;
   galleryTitle: string;
+  photoOpen: string;
+  photoClose: string;
+  photoPrev: string;
+  photoNext: string;
   closingTitle: string;
   closingText: string;
   navGifts: string;
@@ -115,6 +119,10 @@ export const copy: Record<Lang, Copy> = {
     viewMap: "عرض الموقع",
     galleryEyebrow: "صور",
     galleryTitle: "لحظات من الطريق",
+    photoOpen: "فتح الصورة",
+    photoClose: "إغلاق",
+    photoPrev: "السابقة",
+    photoNext: "التالية",
     closingTitle: "بانتظاركم",
     closingText: "سيسعدنا حضوركم ومشاركتنا فرحة هذا اليوم.",
     navGifts: "الهدايا",
@@ -191,6 +199,10 @@ export const copy: Record<Lang, Copy> = {
     viewMap: "View location",
     galleryEyebrow: "Gallery",
     galleryTitle: "Moments Along the Way",
+    photoOpen: "Open photo",
+    photoClose: "Close",
+    photoPrev: "Previous photo",
+    photoNext: "Next photo",
     closingTitle: "See You There",
     closingText: "We would be delighted to celebrate this day with you.",
     navGifts: "Gifts",

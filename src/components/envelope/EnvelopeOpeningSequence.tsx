@@ -137,6 +137,10 @@ export function EnvelopeOpeningSequence({ onRevealStart, onOpenStart, onComplete
                   draggable={false}
                 />
 
+                <span className="photo-hero__label" aria-hidden="true">
+                  {t.openHint}
+                </span>
+
                 <button
                   type="button"
                   className="photo-hero__hit photo-hero__hit--envelope"

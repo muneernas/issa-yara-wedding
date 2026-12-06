@@ -35,7 +35,8 @@
   background: #efe6d4;
   border: 5px solid #fff;
   box-shadow: 0 26px 46px -26px rgba(120, 90, 40, 0.55);
-  cursor: default;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .gallery__item img {
@@ -109,4 +110,95 @@
   background: var(--sage-200);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
   pointer-events: none;
+}
+
+/* ---------- full-screen viewer ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 250, 238, 0.95);
+  backdrop-filter: blur(10px);
+  touch-action: pan-y;
+}
+
+.lightbox__img {
+  max-width: min(92vw, 760px);
+  max-height: 78svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 6px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -28px rgba(120, 90, 40, 0.55);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 111, 60, 0.35);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--espresso);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(120, 90, 40, 0.16);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lightbox__close {
+  top: calc(0.9rem + env(safe-area-inset-top, 0px));
+  right: 0.9rem;
+}
+
+.lightbox__nav {
+  top: 50%;
+  margin-top: -22px;
+}
+
+.lightbox__nav--prev {
+  left: 0.6rem;
+}
+
+.lightbox__nav--next {
+  right: 0.6rem;
+}
+
+.lightbox__dots {
+  position: absolute;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 0.55rem;
+}
+
+.lightbox__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(140, 111, 60, 0.3);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.lightbox__dots i.is-on {
+  background: #8c6f3c;
+  transform: scale(1.35);
+}
+
+@media (max-width: 699px) {
+  /* phones: swipe instead of arrow buttons */
+  .lightbox__nav {
+    display: none;
+  }
 }

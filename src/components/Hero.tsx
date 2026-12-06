@@ -35,7 +35,7 @@ export function Hero({ phase }: Props) {
       <Botanical name="olive-long" className="hero-olive" origin="0% 85%" sway={2.2} speed={22} />
       <Botanical name="eucalyptus-drape" className="hero-euca" origin="85% 0%" sway={2.6} delay={1.5} speed={18} />
       <Botanical name="daisies" className="hero-flowers" origin="50% 100%" sway={1.6} delay={0.8} speed={0} />
-      <Botanical name="apricot-cluster" className="hero-lemon" origin="100% 100%" sway={2.2} delay={2} speed={16} />
+      <Botanical name="rose-blush" className="hero-rose" origin="100% 100%" sway={2.2} delay={2} speed={16} />
       <Petals count={7} />
       <div className="hero__grain paper-grain" aria-hidden="true" />
 

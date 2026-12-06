@@ -4,15 +4,12 @@ import { asset } from "../lib/asset";
 import "./Botanical.css";
 
 export type BotanicalName =
-  | "lemon-branch"
   | "eucalyptus-drape"
   | "olive-long"
   | "jasmine-vine"
   | "daisies"
-  | "peach-cascade"
-  | "apricot-cluster"
-  | "burgundy-cascade"
-  | "green-garland";
+  | "green-garland"
+  | "rose-blush";
 
 type Props = {
   name: BotanicalName;

@@ -390,3 +390,32 @@ body[data-lang="ar"] .photo-hero__place {
     transition: none !important;
   }
 }
+
+/* "Open invitation" label — real text so it follows the chosen language */
+.photo-hero__label {
+  position: absolute;
+  z-index: 2;
+  left: calc(438 * var(--u));
+  top: calc(930 * var(--u));
+  width: calc(344 * var(--u));
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--in-label);
+  font-size: calc(26 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #5e4a36;
+}
+
+body[data-lang="ar"] .photo-hero__label {
+  font-family: var(--in-body-ar);
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}

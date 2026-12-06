@@ -13,7 +13,7 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 14px 18px rgba(80, 60, 20, 0.16));
+  filter: saturate(0.92) brightness(1.06) drop-shadow(0 14px 18px rgba(80, 60, 20, 0.14));
   animation: botanicalSway calc(6.5s + var(--delay) * 1s) ease-in-out infinite alternate;
   animation-delay: calc(var(--delay) * -1s);
   will-change: transform;
@@ -46,7 +46,7 @@
   left: clamp(-20px, 1vw, 12px);
   width: clamp(130px, 17vw, 300px);
 }
-.hero-lemon {
+.hero-rose {
   bottom: 2%;
   right: -3.5rem;
   width: clamp(90px, 12vw, 200px);
@@ -59,10 +59,10 @@
   left: -1rem;
   width: clamp(90px, 14vw, 230px);
 }
-.tl-olive {
+.tl-jasmine {
   top: 4%;
   right: -1.2rem;
-  width: clamp(100px, 15vw, 250px);
+  width: clamp(60px, 7vw, 120px);
 }
 .tl-olive2 {
   bottom: 5%;
@@ -93,7 +93,7 @@
   right: -1rem;
   width: clamp(90px, 14vw, 230px);
 }
-/* gifts — maroon / rosy florals */
+/* gifts — soft blush rose */
 .gf-roses {
   top: -1rem;
   left: -1.2rem;
@@ -133,8 +133,8 @@
     left: -28px;
     width: 108px;
   }
-  .hero-lemon,
-  .tl-olive,
+  .hero-rose,
+  .tl-jasmine,
   .tl-olive2,
   .cl-flowers-r {
     display: none;
@@ -155,9 +155,9 @@
     left: -1.6rem;
     width: 72px;
   }
-  .tl-olive {
+  .tl-jasmine {
     right: -2rem;
-    width: 86px;
+    width: 44px;
   }
 
   .ga-jasmine {

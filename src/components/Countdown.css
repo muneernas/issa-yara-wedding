@@ -74,3 +74,16 @@ body[data-lang="ar"] .countdown__soon {
   font-size: 1.15rem;
   font-style: normal;
 }
+
+/* ticking digits */
+.countdown__value {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: 0.08em;
+}
+
+.countdown__digits {
+  display: inline-block;
+}
