@@ -270,6 +270,61 @@ body[data-lang="ar"] .hero__amp {
   top: 0.06em;
 }
 
+/* ---------- mobile: keep names + date on the first screen ---------- */
+@media (max-width: 899px) {
+  .hero {
+    min-height: auto;
+    padding: 4.6rem 1.1rem 1.6rem;
+  }
+
+  .hero__inner {
+    gap: 1.15rem;
+  }
+
+  .hero__photo {
+    width: min(46vw, 190px);
+  }
+
+  .hero__arch {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero__arch-line {
+    inset: -8px;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 0.55rem;
+    font-size: 0.62rem;
+  }
+
+  .hero__parents {
+    gap: 0.15rem;
+    font-size: 0.95rem;
+  }
+
+  .hero__pleasure {
+    margin-top: 0.55rem;
+    font-size: 1rem;
+  }
+
+  .hero__names {
+    margin-top: 0.7rem;
+  }
+
+  .hero__name {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .hero__ornament {
+    margin-top: 0.85rem;
+  }
+
+  .hero__date {
+    margin-top: 0.7rem;
+  }
+}
+
 /* ---------- desktop ---------- */
 @media (min-width: 900px) {
   .hero__inner {

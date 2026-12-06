@@ -87,10 +87,10 @@ export function Timeline() {
             <div className="timeline__node" aria-hidden="true">
               <motion.span
                 className="timeline__dot"
-                initial={{ scale: 0, rotate: -40 }}
-                whileInView={{ scale: 1, rotate: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.15 }}
+                initial={{ opacity: 0.4, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, ease, delay: 0.05 }}
               >
                 <i className="timeline__ping" />
                 <i className="timeline__ping timeline__ping--2" />
