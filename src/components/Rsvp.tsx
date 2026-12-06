@@ -136,7 +136,6 @@ export function Rsvp() {
     <section className="rsvp" id="rsvp" aria-labelledby="rsvp-title">
       <Botanical name="olive-long" className="rv-olive" origin="0% 85%" sway={2} speed={24} />
       <Botanical name="eucalyptus-drape" className="rv-euca" origin="85% 0%" sway={2.4} delay={1.4} speed={18} />
-      <Botanical name="apricot-cluster" className="rv-olive2" origin="50% 100%" sway={1.8} delay={2.4} speed={20} />
 
       <motion.div
         className="rsvp__head"

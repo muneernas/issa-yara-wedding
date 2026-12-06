@@ -47,9 +47,10 @@
   width: clamp(130px, 17vw, 300px);
 }
 .hero-lemon {
-  bottom: 4%;
-  right: -2.2rem;
-  width: clamp(110px, 16vw, 280px);
+  bottom: 2%;
+  right: -3.5rem;
+  width: clamp(90px, 12vw, 200px);
+  opacity: 0.92;
 }
 
 /* timeline */
@@ -63,15 +64,10 @@
   right: -1.2rem;
   width: clamp(100px, 15vw, 250px);
 }
-.tl-lemon {
-  bottom: 3%;
-  left: -3rem;
-  width: clamp(110px, 20vw, 320px);
-}
 .tl-olive2 {
   bottom: 5%;
   right: -3.5rem;
-  width: clamp(130px, 22vw, 360px);
+  width: clamp(110px, 18vw, 280px);
 }
 
 /* gallery */
@@ -97,22 +93,16 @@
   right: -1rem;
   width: clamp(90px, 14vw, 230px);
 }
-.rv-olive2 {
-  bottom: 2%;
-  right: -2rem;
-  width: clamp(100px, 16vw, 260px);
-}
-
-/* gifts */
+/* gifts — peach/apricot tones, no lemon */
 .gf-lemon {
-  top: -1.5rem;
-  left: -1rem;
-  width: clamp(110px, 17vw, 270px);
+  top: -0.5rem;
+  left: -1.5rem;
+  width: clamp(90px, 14vw, 220px);
 }
 .gf-olive {
-  bottom: -1rem;
-  right: -2.5rem;
-  width: clamp(110px, 17vw, 270px);
+  bottom: -0.5rem;
+  right: -3rem;
+  width: clamp(120px, 18vw, 280px);
 }
 
 /* closing */
@@ -144,9 +134,7 @@
     width: 108px;
   }
   .hero-lemon,
-  .tl-lemon,
   .tl-olive2,
-  .rv-olive2,
   .gf-lemon,
   .cl-flowers-r {
     display: none;
