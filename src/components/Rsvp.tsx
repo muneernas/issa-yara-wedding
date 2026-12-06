@@ -195,7 +195,6 @@ export function Rsvp() {
             <p className="rsvp__done-couple">
               {t.groomFirst} <span>{t.and}</span> {t.brideFirst}
             </p>
-            <p className="rsvp__done-locked">{t.rsvpLocked}</p>
           </motion.div>
         ) : (
           <form className="rsvp__form" onSubmit={submit} noValidate>

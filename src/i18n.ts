@@ -61,7 +61,6 @@ export type Copy = {
   rsvpThanksYesSub: string;
   rsvpThanksNo: string;
   rsvpThanksNoSub: string;
-  rsvpLocked: string;
   rsvpChange: string;
   rsvpError: string;
   rsvpNotOpen: string;
@@ -140,7 +139,6 @@ export const copy: Record<Lang, Copy> = {
     rsvpThanksYesSub: "بانتظاركم لنحتفل معاً في يوم الفرح.",
     rsvpThanksNo: "شكراً لإبلاغنا",
     rsvpThanksNoSub: "سنفتقدكم، ونتمنى لكم كل الخير.",
-    rsvpLocked: "تم حفظ ردّكم — لا يمكن تعديله من هنا.",
     rsvpChange: "تعديل الرد",
     rsvpError: "تعذّر إرسال الرد. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.",
     rsvpNotOpen: "باب تأكيد الحضور سيُفتح قريباً.",
@@ -217,7 +215,6 @@ export const copy: Record<Lang, Copy> = {
     rsvpThanksYesSub: "We can't wait to celebrate with you.",
     rsvpThanksNo: "Thank you for letting us know",
     rsvpThanksNoSub: "We will miss you, and wish you every blessing.",
-    rsvpLocked: "Your reply is saved — it can't be changed here.",
     rsvpChange: "Change my reply",
     rsvpError: "We couldn't send your reply. Please try again or contact us directly.",
     rsvpNotOpen: "RSVP will open very soon.",

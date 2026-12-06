@@ -405,19 +405,11 @@
   margin-inline: 0.25rem;
 }
 
-.rsvp__done-locked {
-  margin-top: 0.15rem;
-  font-family: var(--in-serif);
-  font-size: 0.95rem;
-  color: var(--ink-mute);
-}
-
 body[data-lang="ar"] .rsvp__deadline,
 body[data-lang="ar"] .rsvp__seats,
 body[data-lang="ar"] .rsvp__choice,
 body[data-lang="ar"] .rsvp__need,
 body[data-lang="ar"] .rsvp__done-text,
-body[data-lang="ar"] .rsvp__done-locked,
 body[data-lang="ar"] .rsvp__done-names li,
 body[data-lang="ar"] .rsvp__step legend em,
 body[data-lang="ar"] .rsvp__message span,
