@@ -19,6 +19,24 @@ type Status = "loading" | "idle" | "sending" | "done" | "error" | "invalid";
 const fill = (s: string, vars: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 
+function StepBloom() {
+  return (
+    <span className="rsvp__bloom" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="3.2" fill="currentColor" opacity="0.95" />
+        <ellipse cx="16" cy="7.2" rx="3.4" ry="5.2" fill="currentColor" opacity="0.72" />
+        <ellipse cx="16" cy="24.8" rx="3.4" ry="5.2" fill="currentColor" opacity="0.72" />
+        <ellipse cx="7.2" cy="16" rx="5.2" ry="3.4" fill="currentColor" opacity="0.72" />
+        <ellipse cx="24.8" cy="16" rx="5.2" ry="3.4" fill="currentColor" opacity="0.72" />
+        <ellipse cx="9.6" cy="9.6" rx="4.2" ry="2.8" transform="rotate(-45 9.6 9.6)" fill="currentColor" opacity="0.55" />
+        <ellipse cx="22.4" cy="9.6" rx="4.2" ry="2.8" transform="rotate(45 22.4 9.6)" fill="currentColor" opacity="0.55" />
+        <ellipse cx="9.6" cy="22.4" rx="4.2" ry="2.8" transform="rotate(45 9.6 22.4)" fill="currentColor" opacity="0.55" />
+        <ellipse cx="22.4" cy="22.4" rx="4.2" ry="2.8" transform="rotate(-45 22.4 22.4)" fill="currentColor" opacity="0.55" />
+      </svg>
+    </span>
+  );
+}
+
 export function Rsvp() {
   const { t, lang } = useLang();
   const ar = lang === "ar";
@@ -187,7 +205,7 @@ export function Rsvp() {
 
             <fieldset className="rsvp__step">
               <legend>
-                <span className="rsvp__num">1</span>
+                <StepBloom />
                 {t.rsvpStep1}
               </legend>
               <div className="rsvp__choices">
@@ -223,7 +241,7 @@ export function Rsvp() {
                   {maxGuests > 1 && (
                     <fieldset className="rsvp__step">
                       <legend>
-                        <span className="rsvp__num">2</span>
+                        <StepBloom />
                         {t.rsvpStep2}
                         <em>({fill(t.rsvpUpTo, { n: num(maxGuests) })})</em>
                       </legend>
@@ -245,7 +263,7 @@ export function Rsvp() {
 
                   <fieldset className="rsvp__step">
                     <legend>
-                      <span className="rsvp__num">{maxGuests > 1 ? 3 : 2}</span>
+                      <StepBloom />
                       {t.rsvpStep3}
                     </legend>
                     <div className="rsvp__names">
