@@ -296,21 +296,63 @@
 }
 
 .rsvp__done {
+  position: relative;
   text-align: center;
   display: grid;
   justify-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
+  padding: 0.6rem 0.2rem 0.2rem;
+  overflow: hidden;
+}
+
+.rsvp__done-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rsvp__done-burst span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sage-500);
+  opacity: 0.55;
+  animation: rsvpBurst 2.8s ease-in-out infinite;
+}
+
+.rsvp__done-burst span:nth-child(1) { top: 12%; left: 18%; animation-delay: 0s; }
+.rsvp__done-burst span:nth-child(2) { top: 18%; right: 16%; width: 6px; height: 6px; background: #c4a36a; animation-delay: 0.4s; }
+.rsvp__done-burst span:nth-child(3) { bottom: 22%; left: 14%; width: 7px; height: 7px; animation-delay: 0.8s; }
+.rsvp__done-burst span:nth-child(4) { bottom: 16%; right: 20%; background: #b08e4e; animation-delay: 1.1s; }
+.rsvp__done-burst span:nth-child(5) { top: 42%; left: 8%; width: 5px; height: 5px; animation-delay: 1.5s; }
+.rsvp__done-burst span:nth-child(6) { top: 48%; right: 10%; width: 5px; height: 5px; background: #c9a06a; animation-delay: 1.9s; }
+
+@keyframes rsvpBurst {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+  50% { transform: translateY(-10px) scale(1.25); opacity: 0.7; }
 }
 
 .rsvp__check {
-  width: 4.2rem;
-  height: 4.2rem;
+  width: 4.6rem;
+  height: 4.6rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--sage-700);
   color: #fff;
   box-shadow: 0 0 0 8px var(--sage-100), 0 14px 26px -12px rgba(40, 70, 35, 0.7);
+  animation: rsvpCheckIn 0.7s var(--ease-luxe) both;
+}
+
+.rsvp__done.is-no .rsvp__check {
+  background: #7a6a5a;
+  box-shadow: 0 0 0 8px #efe8dc, 0 14px 26px -12px rgba(80, 60, 40, 0.45);
+}
+
+@keyframes rsvpCheckIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .rsvp__check svg {
@@ -318,16 +360,56 @@
   height: 2rem;
 }
 
-.rsvp__link {
-  appearance: none;
-  background: none;
-  border: 0;
-  cursor: pointer;
+.rsvp__done-title {
+  margin: 0.4rem 0 0;
+  font-family: var(--in-display);
+  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  line-height: 1.25;
+  color: var(--espresso);
+}
+
+.rsvp__done-text {
+  max-width: 28ch;
+  margin: 0;
+}
+
+.rsvp__done-names {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--sage-50);
+  border: 1px solid var(--sage-200);
+  display: grid;
+  gap: 0.25rem;
+  min-width: min(100%, 16rem);
+}
+
+.rsvp__done-names li {
   font-family: var(--in-serif);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  color: var(--sage-deep);
+}
+
+.rsvp__done-couple {
+  margin-top: 0.5rem;
+  font-family: var(--in-display);
+  font-size: 1.35rem;
+  color: var(--espresso);
+}
+
+.rsvp__done-couple span {
+  font-family: var(--in-serif);
+  font-style: italic;
   color: var(--sage-700);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  margin-inline: 0.25rem;
+}
+
+.rsvp__done-locked {
+  margin-top: 0.15rem;
+  font-family: var(--in-serif);
+  font-size: 0.95rem;
+  color: var(--ink-mute);
 }
 
 body[data-lang="ar"] .rsvp__deadline,
@@ -335,10 +417,11 @@ body[data-lang="ar"] .rsvp__seats,
 body[data-lang="ar"] .rsvp__choice,
 body[data-lang="ar"] .rsvp__need,
 body[data-lang="ar"] .rsvp__done-text,
+body[data-lang="ar"] .rsvp__done-locked,
+body[data-lang="ar"] .rsvp__done-names li,
 body[data-lang="ar"] .rsvp__step legend em,
 body[data-lang="ar"] .rsvp__message span,
 body[data-lang="ar"] .rsvp__error,
-body[data-lang="ar"] .rsvp__link,
 body[data-lang="ar"] .rsvp__names input,
 body[data-lang="ar"] .rsvp__message textarea {
   font-family: var(--in-body-ar);
@@ -347,6 +430,8 @@ body[data-lang="ar"] .rsvp__message textarea {
 }
 
 body[data-lang="ar"] .rsvp__dear,
+body[data-lang="ar"] .rsvp__done-title,
+body[data-lang="ar"] .rsvp__done-couple,
 body[data-lang="ar"] .rsvp__step legend,
 body[data-lang="ar"] .rsvp__count {
   font-family: var(--in-display-ar);
@@ -361,7 +446,9 @@ body[data-lang="ar"] .rsvp__send {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rsvp__deadline-dot {
+  .rsvp__deadline-dot,
+  .rsvp__done-burst span,
+  .rsvp__check {
     animation: none;
   }
 }

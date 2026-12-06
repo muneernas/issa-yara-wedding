@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLang } from "../context/LangContext";
 import { wedding } from "../config";
 import {
-  clearStoredResponseId,
   fetchRsvpLink,
   loadStoredResponseId,
   readRsvpToken,
@@ -105,7 +104,6 @@ export function Rsvp() {
         attendeeNames: going,
         notes: message.trim(),
         language: lang,
-        responseId,
       });
       saveStoredResponseId(token, result.id);
       setResponseId(result.id);
@@ -116,21 +114,7 @@ export function Rsvp() {
     }
   };
 
-  const reset = () => {
-    setStatus("idle");
-    // Keep responseId so a resubmit updates the same record for this browser.
-  };
-
-  const startFresh = () => {
-    if (token) clearStoredResponseId(token);
-    setResponseId(null);
-    setAttending(null);
-    setCount(maxGuests || 1);
-    setNames(Array(12).fill(""));
-    setMessage("");
-    setError("");
-    setStatus("idle");
-  };
+  const confirmedNames = names.slice(0, count).map((n) => n.trim()).filter(Boolean);
 
   return (
     <section className="rsvp" id="rsvp" aria-labelledby="rsvp-title">
@@ -166,20 +150,39 @@ export function Rsvp() {
         ) : status === "invalid" || !token ? (
           <p className="rsvp__need">{t.rsvpNeedLink}</p>
         ) : status === "done" ? (
-          <div className="rsvp__done">
+          <motion.div
+            className={`rsvp__done ${attending ? "is-yes" : "is-no"}`}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, ease }}
+          >
+            <div className="rsvp__done-burst" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
             <span className="rsvp__check" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
-            <p className="rsvp__done-text">{attending ? t.rsvpThanksYes : t.rsvpThanksNo}</p>
-            <button type="button" className="rsvp__link" onClick={reset}>
-              {t.rsvpChange}
-            </button>
-            <button type="button" className="rsvp__link" onClick={startFresh} style={{ display: "block", marginInline: "auto" }}>
-              {t.rsvpNewReply}
-            </button>
-          </div>
+            <p className="rsvp__done-title">{attending ? t.rsvpThanksYes : t.rsvpThanksNo}</p>
+            <p className="rsvp__done-text">{attending ? t.rsvpThanksYesSub : t.rsvpThanksNoSub}</p>
+            {attending && confirmedNames.length > 0 && (
+              <ul className="rsvp__done-names">
+                {confirmedNames.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            )}
+            <p className="rsvp__done-couple">
+              {t.groomFirst} <span>{t.and}</span> {t.brideFirst}
+            </p>
+            <p className="rsvp__done-locked">{t.rsvpLocked}</p>
+          </motion.div>
         ) : (
           <form className="rsvp__form" onSubmit={submit} noValidate>
             <div className="rsvp__who">
