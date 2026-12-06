@@ -25,7 +25,6 @@ export function Rsvp() {
   const token = readRsvpToken();
 
   const [maxGuests, setMaxGuests] = useState(0);
-  const [responseId, setResponseId] = useState<string | null>(null);
   const [attending, setAttending] = useState<boolean | null>(null);
   const [count, setCount] = useState(1);
   const [names, setNames] = useState<string[]>(() => Array(12).fill(""));
@@ -53,7 +52,6 @@ export function Rsvp() {
         setCount(info.maxGuests);
 
         if (info.previous) {
-          setResponseId(info.previous.id);
           setAttending(info.previous.status === "accepted");
           setCount(Math.max(1, info.previous.guest_count || info.maxGuests));
           setNames((prev) => {
@@ -63,7 +61,6 @@ export function Rsvp() {
             });
             return next;
           });
-          setMessage(info.previous.notes || "");
           setStatus("done");
         } else {
           setStatus("idle");
@@ -106,7 +103,6 @@ export function Rsvp() {
         language: lang,
       });
       saveStoredResponseId(token, result.id);
-      setResponseId(result.id);
       setStatus("done");
     } catch (err) {
       setStatus("error");
