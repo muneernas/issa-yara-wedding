@@ -55,7 +55,7 @@ export function Admin() {
         headers: { Authorization: `Bearer ${token}` },
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Could not load RSVP data");
+      if (!res.ok) throw new Error(json.error || "Wrong password, or the page could not load.");
       setData(json as AdminData);
       try {
         sessionStorage.setItem(SECRET_KEY, token);
@@ -65,7 +65,7 @@ export function Admin() {
       setSecret(token);
     } catch (err) {
       setData(null);
-      setError(err instanceof Error ? err.message : "Error");
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setBusy(false);
     }
@@ -75,42 +75,35 @@ export function Admin() {
     if (secret) void load(secret);
   }, []);
 
-  const copyLink = async (path: string, label: string) => {
+  const copyLink = async (path: string, key: string) => {
     const url = `${origin}${path}`;
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(label);
+      setCopied(key);
       setTimeout(() => setCopied(""), 1600);
     } catch {
-      setError("Could not copy — select the URL manually.");
+      setError("Could not copy. Long-press the link and copy it yourself.");
     }
   };
 
-  const runSetup = async () => {
-    if (!secret) return;
-    setBusy(true);
-    setError("");
+  const signOut = () => {
     try {
-      const res = await fetch("/api/admin/setup", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${secret}` },
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Setup failed");
-      await load(secret);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Setup failed");
-    } finally {
-      setBusy(false);
+      sessionStorage.removeItem(SECRET_KEY);
+    } catch {
+      /* ignore */
     }
+    setSecret("");
+    setData(null);
+    setDraft("");
   };
 
   if (!secret || !data) {
     return (
       <div className="admin">
         <div className="admin__card">
-          <h1>RSVP Admin</h1>
-          <p>Enter the admin password to view links and responses.</p>
+          <p className="admin__kicker">Issa &amp; Yara</p>
+          <h1>Guest replies</h1>
+          <p className="admin__lead">Enter the password to see your RSVP links and who has replied.</p>
           <form
             className="admin__login"
             onSubmit={(e) => {
@@ -118,22 +111,22 @@ export function Admin() {
               void load(draft.trim());
             }}
           >
+            <label className="admin__label" htmlFor="admin-pass">
+              Password
+            </label>
             <input
+              id="admin-pass"
               type="password"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Admin password"
+              placeholder="Password"
               autoComplete="current-password"
             />
             <button type="submit" disabled={busy || !draft.trim()}>
-              {busy ? "Loading…" : "Open"}
+              {busy ? "Opening…" : "Continue"}
             </button>
           </form>
           {error && <p className="admin__error">{error}</p>}
-          <p className="admin__hint">
-            First time? After setting <code>DATABASE_URL</code> and <code>ADMIN_SECRET</code> on Vercel,
-            sign in here and click “Initialize database”.
-          </p>
         </div>
       </div>
     );
@@ -143,32 +136,14 @@ export function Admin() {
     <div className="admin">
       <header className="admin__top">
         <div>
-          <h1>RSVP Admin</h1>
-          <p>
-            {data.totals.responses} responses · {data.totals.attending} attending · {data.totals.declined}{" "}
-            declined
-          </p>
+          <p className="admin__kicker">Issa &amp; Yara</p>
+          <h1>Guest replies</h1>
         </div>
         <div className="admin__actions">
           <button type="button" onClick={() => void load(secret)} disabled={busy}>
             Refresh
           </button>
-          <button type="button" onClick={() => void runSetup()} disabled={busy}>
-            Initialize database
-          </button>
-          <button
-            type="button"
-            className="is-quiet"
-            onClick={() => {
-              try {
-                sessionStorage.removeItem(SECRET_KEY);
-              } catch {
-                /* ignore */
-              }
-              setSecret("");
-              setData(null);
-            }}
-          >
+          <button type="button" className="is-quiet" onClick={signOut}>
             Sign out
           </button>
         </div>
@@ -176,100 +151,82 @@ export function Admin() {
 
       {error && <p className="admin__error">{error}</p>}
 
-      <section className="admin__section">
-        <h2>Permanent RSVP links</h2>
-        <div className="admin__table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Link</th>
-                <th>Maximum guests</th>
-                <th>Responses</th>
-                <th>Total attending</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {data.links.map((row) => (
-                <tr key={row.token}>
-                  <td>
-                    <strong>{row.label}</strong>
-                    <div className="admin__url">
-                      {origin}
-                      {row.path}
-                    </div>
-                  </td>
-                  <td>{row.maxGuests}</td>
-                  <td>{row.responses}</td>
-                  <td>{row.totalAttending}</td>
-                  <td>
-                    <button type="button" onClick={() => void copyLink(row.path, row.label)}>
-                      {copied === row.label ? "Copied" : "Copy Link"}
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section className="admin__summary" aria-label="Overview">
+        <div>
+          <strong>{data.totals.attending}</strong>
+          <span>Coming</span>
+        </div>
+        <div>
+          <strong>{data.totals.accepted}</strong>
+          <span>Said yes</span>
+        </div>
+        <div>
+          <strong>{data.totals.declined}</strong>
+          <span>Said no</span>
+        </div>
+        <div>
+          <strong>{data.totals.responses}</strong>
+          <span>Total replies</span>
         </div>
       </section>
 
       <section className="admin__section">
-        <h2>By maximum</h2>
-        <div className="admin__stats">
-          {data.links.map((row) => (
-            <article key={row.token}>
-              <h3>Maximum {row.maxGuests}</h3>
-              <p>
-                Responses: <strong>{row.responses}</strong>
-              </p>
-              <p>
-                Total attending: <strong>{row.totalAttending}</strong>
-              </p>
-              <p className="admin__muted">
-                Accepted {row.accepted} · Declined {row.declined}
-              </p>
-            </article>
-          ))}
+        <h2>Send these links</h2>
+        <p className="admin__help">
+          Pick the link that matches how many seats the guest has. Copy it and send it on WhatsApp with the
+          invitation.
+        </p>
+        <div className="admin__links">
+          {data.links.map((row) => {
+            const url = `${origin}${row.path}`;
+            const key = row.token;
+            return (
+              <article key={key} className="admin__link-card">
+                <div className="admin__link-head">
+                  <h3>
+                    Up to {row.maxGuests} {row.maxGuests === 1 ? "guest" : "guests"}
+                  </h3>
+                  <button type="button" onClick={() => void copyLink(row.path, key)}>
+                    {copied === key ? "Copied!" : "Copy link"}
+                  </button>
+                </div>
+                <p className="admin__url">{url}</p>
+                <p className="admin__link-meta">
+                  {row.responses} {row.responses === 1 ? "reply" : "replies"} · {row.totalAttending} coming
+                </p>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       <section className="admin__section">
-        <h2>Recent responses</h2>
-        <div className="admin__table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>When</th>
-                <th>Link</th>
-                <th>Status</th>
-                <th>Guests</th>
-                <th>Names</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.recent.length === 0 ? (
-                <tr>
-                  <td colSpan={6}>No responses yet.</td>
-                </tr>
-              ) : (
-                data.recent.map((row) => (
-                  <tr key={row.id}>
-                    <td>{new Date(row.createdAt).toLocaleString()}</td>
-                    <td>
-                      {row.label} (max {row.maxGuests})
-                    </td>
-                    <td>{row.status}</td>
-                    <td>{row.guestCount}</td>
-                    <td>{row.attendeeNames.join(", ") || "—"}</td>
-                    <td>{row.notes || "—"}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+        <h2>Latest replies</h2>
+        {data.recent.length === 0 ? (
+          <p className="admin__empty">No one has replied yet.</p>
+        ) : (
+          <ul className="admin__replies">
+            {data.recent.map((row) => (
+              <li key={row.id}>
+                <div className="admin__reply-top">
+                  <span className={`admin__badge is-${row.status}`}>
+                    {row.status === "accepted" ? "Coming" : "Not coming"}
+                  </span>
+                  <time dateTime={row.createdAt}>{new Date(row.createdAt).toLocaleString()}</time>
+                </div>
+                <p className="admin__reply-main">
+                  {row.status === "accepted"
+                    ? `${row.guestCount} ${row.guestCount === 1 ? "guest" : "guests"} · up to ${row.maxGuests} allowed`
+                    : `Declined · link allows up to ${row.maxGuests}`}
+                </p>
+                {row.attendeeNames.length > 0 && (
+                  <p className="admin__reply-names">{row.attendeeNames.join(", ")}</p>
+                )}
+                {row.notes && <p className="admin__reply-note">“{row.notes}”</p>}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
