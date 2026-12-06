@@ -154,21 +154,25 @@ export function Admin() {
       <section className="admin__summary" aria-label="Overview">
         <div>
           <strong>{data.totals.attending}</strong>
-          <span>Coming</span>
+          <span>People coming</span>
         </div>
         <div>
           <strong>{data.totals.accepted}</strong>
-          <span>Said yes</span>
+          <span>Yes replies</span>
         </div>
         <div>
           <strong>{data.totals.declined}</strong>
-          <span>Said no</span>
+          <span>No replies</span>
         </div>
         <div>
           <strong>{data.totals.responses}</strong>
           <span>Total replies</span>
         </div>
       </section>
+      <p className="admin__help admin__help--summary">
+        “People coming” is the headcount (e.g. 3 parties of 2 + 2 parties of 1 = 8 people). “Yes replies” is how
+        many invitation links said yes.
+      </p>
 
       <section className="admin__section">
         <h2>Send these links</h2>

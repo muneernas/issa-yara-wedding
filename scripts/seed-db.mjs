@@ -24,7 +24,7 @@ await sql`
   CREATE TABLE IF NOT EXISTS rsvp_links (
     id SERIAL PRIMARY KEY,
     token TEXT NOT NULL UNIQUE,
-    max_guests INTEGER NOT NULL CHECK (max_guests BETWEEN 1 AND 6),
+    max_guests INTEGER NOT NULL CHECK (max_guests BETWEEN 1 AND 7),
     label TEXT NOT NULL,
     active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -48,6 +48,22 @@ await sql`
 await sql`CREATE INDEX IF NOT EXISTS rsvp_responses_link_idx ON rsvp_responses (rsvp_link_id)`;
 await sql`CREATE INDEX IF NOT EXISTS rsvp_responses_created_idx ON rsvp_responses (created_at DESC)`;
 
+// Drop old 1–6 check if present, then ensure 1–7
+try {
+  await sql`ALTER TABLE rsvp_links DROP CONSTRAINT IF EXISTS rsvp_links_max_guests_check`;
+} catch {
+  /* ignore */
+}
+try {
+  await sql`
+    ALTER TABLE rsvp_links
+    ADD CONSTRAINT rsvp_links_max_guests_check
+    CHECK (max_guests BETWEEN 1 AND 7)
+  `;
+} catch {
+  /* already exists */
+}
+
 await sql`
   INSERT INTO rsvp_links (token, max_guests, label)
   VALUES
@@ -56,7 +72,8 @@ await sql`
     ('qH3cY8nB', 3, 'RSVP 3'),
     ('sD6fJ1mK', 4, 'RSVP 4'),
     ('pW5tA9xE', 5, 'RSVP 5'),
-    ('zL2uG7rC', 6, 'RSVP 6')
+    ('zL2uG7rC', 6, 'RSVP 6'),
+    ('mX4nQ8wF', 7, 'RSVP 7')
   ON CONFLICT (token) DO NOTHING
 `;
 

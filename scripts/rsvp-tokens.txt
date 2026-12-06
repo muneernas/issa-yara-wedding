@@ -6,5 +6,7 @@ qH3cY8nB  3
 sD6fJ1mK  4
 pW5tA9xE  5
 zL2uG7rC  6
+mX4nQ8wF  7
 
-# After deploy, open https://YOUR-DOMAIN/admin to copy full links.
+# After deploy, open https://issa-yara-wedding.vercel.app/admin to copy full links.
+# Responses are stored in Neon Postgres (Vercel Marketplace), not on GitHub Pages.

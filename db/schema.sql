@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS rsvp_links (
   id SERIAL PRIMARY KEY,
   token TEXT NOT NULL UNIQUE,
-  max_guests INTEGER NOT NULL CHECK (max_guests BETWEEN 1 AND 6),
+  max_guests INTEGER NOT NULL CHECK (max_guests BETWEEN 1 AND 7),
   label TEXT NOT NULL,
   active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -32,5 +32,6 @@ VALUES
   ('qH3cY8nB', 3, 'RSVP 3'),
   ('sD6fJ1mK', 4, 'RSVP 4'),
   ('pW5tA9xE', 5, 'RSVP 5'),
-  ('zL2uG7rC', 6, 'RSVP 6')
+  ('zL2uG7rC', 6, 'RSVP 6'),
+  ('mX4nQ8wF', 7, 'RSVP 7')
 ON CONFLICT (token) DO NOTHING;

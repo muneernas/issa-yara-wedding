@@ -72,6 +72,13 @@
   color: #5a6b4d;
 }
 
+.admin__help--summary {
+  width: min(720px, 100%);
+  margin: -0.35rem auto 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 .admin__label {
   font-size: 0.9rem;
   color: #4c6740;
